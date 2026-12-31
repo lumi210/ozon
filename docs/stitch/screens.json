@@ -1,0 +1,180 @@
+{
+  "project": "10639690261979902214",
+  "title": "Doc2UI Generator",
+  "screens": [
+    {
+      "name": "projects/10639690261979902214/screens/node_2846330059886268526",
+      "title": "U-10 大盘（含全局壳 U-06）",
+      "text": "大盘 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\n跨境运营工作台\ndashboard\n大盘\ninventory_2\n商品\nchevron_right\nreceipt_long\n订单\nlocal_offer\n促销\ncampaign\n广告\nlocal_shipping\n贴单预报\ntrending_up\n选品\nstorefront\n店铺\nwarehouse\n货源\nbuild\n工具\nworkspace_premium\n会员\nsettings\n设置\nhelp\n帮助中心\nextension\n插件下载\n莫斯科旗舰一店\nexpand_more\nsearch\n搜索货号 / 订单号...\n⌘K\nbolt\n1,200 毛豆\nVIP 月卡 · 剩余 18 天\nassignment\n3\nnotifications\n5\n陈志远\nexpand_more\n运营大盘\n数据统计范围：全部已授权 Ozon 店铺（12 家）· 汇率 1 CNY = 13.70 RUB\nsync\n同步全店数据\nadd\n新建 AI 商品\n今日订单\narrow_upward\n14.2%\n342\n昨日同时段 299 单\n今日销售额\narrow_upward\n9.8%\n₽ 482,650\n约 ¥ 35,230.00\n预估净利润\narrow_upward\n6.1%\n₽ 106,180\n净利率 22.0% · 约 ¥ 7,750\n待备货货件\n需今日发\n32\n含 6 单 4 小时内超时\n异步任务异常\n待重试\n4\n批量改价 3 · 上架失败 1\n近 30 天订单与销售趋势\n柱状：日订单量（单） · 折线：日销售额（₽）\n7 天\n30 天\n90 天\n10-22\n10-29\n11-05\n11-12\n11-20\n店铺销售额 TOP5\n全部店铺\n莫斯科旗舰一店\n₽ 184,200\n圣彼得堡家居馆\n₽ 126,840\n极光 3C 数码专营\n₽ 89,400\n叶卡捷琳堡优选（API 失效）\n₽ 48,910\n新西伯利亚日百店\n₽ 33,300\n待办事项\n共 5 项需处理\n等待备货订单（FBS/rFBS）\n32\nchevron_right\n待打印面单货件\n18\nchevron_right\n退货申请待处理\n7\nchevron_right\nAPI 密钥失效店铺（需重新校验）\n1\nchevron_right\n异步任务执行失败（可一键重试）\n4\nchevron_right\n快捷入口\n高频工作流直达\ninventory_2\n在线商品管理\n改价 · 改库存 · 同步\nshopping_cart\n采集箱上架\n一键采集铺货\nprint\n打印面单\n18 单待打 PDF\ncalculate\nOzon 定价器\n正算 / 反算利润\nchecklist\n新建采购单\n一键生成 1688 单\nbolt\nSKU 批量上架\nExcel 极速铺货",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_9963003064831112298",
+      "title": "U-12 在线商品",
+      "text": "在线商品 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\n跨境运营工作台\ndashboard\n大盘\ninventory_2\n商品\nexpand_more\n在线商品\n采集箱\nAI 精铺\nSKU 批量上架\n上架记录\n跟卖巡查\nreceipt_long\n订单\nlocal_offer\n促销\ncampaign\n广告\nlocal_shipping\n贴单预报\ntrending_up\n选品\nstorefront\n店铺\nwarehouse\n货源\nbuild\n工具\nworkspace_premium\n会员\nsettings\n设置\nhelp\n帮助中心\nextension\n插件下载\n莫斯科旗舰一店\nexpand_more\nsearch\n搜索货号 / 订单号...\n⌘K\nbolt\n1,200 毛豆\nVIP 月卡 · 剩余 18 天\nassignment\n3\nnotifications\n5\n陈志远\nexpand_more\n在线商品\n今日上品额度 142 / 500\nsync\n同步店铺\n批量工具\nexpand_more\ndownload\n导出\nview_column\n列设置\n全部\n1,284\n销售中\n96\n准备出售\n12\n待修改\n8\n错误·无SKU\n3\n已下架\n40\n已归档\n12\n全部店铺（已选 3 家）\n莫斯科旗舰一店\n圣彼得堡家居馆\n-\n-\n按创建时间倒序\n按售价从高到低\n按库存从低到高\n重置\n查询\n已选\n2\n项\n|\n改价\n改库存\n改重量\n下架重上\n搬家\n更新图片\n加入巡查\n归档\n取消选择\n主图\n商品名称 / 货号\n店铺\n状态\n售价\n划线价\n库存\n重量\n佣金率\n货源价\n操作\nБеспроводные наушники TWS Pro 2 降噪版\noffer: OZ-2026-8841 · SKU 88412031\n莫斯科旗舰一店\n销售中\n₽ 1,890\n₽ 2,990\n124\n180g\n15.0%\n¥ 38.50\n编辑\n同步\n货源\n更多▾\nУльтразвуковой увлажнитель воздуха 桌面香薰加湿器\noffer: OZ-2026-7312 · SKU 73120944\n圣彼得堡家居馆\n销售中\n₽ 1,450\n₽ 2,200\n68\n420g\n12.5%\n¥ 26.00\n编辑\n同步\n货源\n更多▾\nЭлектрический чайник с тонким носиком 温控手冲壶 800ml\noffer: OZ-2026-6109 · SKU 61098812\n圣彼得堡家居馆\n待修改\n₽ 3,680\n₽ 4,900\n19\n1,150g\n14.0%\n¥ 92.00\n编辑\n同步\n货源\n更多▾\nСветодиодная настольная лампа 铝合金护眼台灯\noffer: OZ-2026-5044 · 未生成 SKU\n叶卡捷琳堡优选\n错误·无SKU\n₽ 2,150\n₽ 3,100\n0\n640g\n12.0%\n¥ 48.00\n编辑\n同步\n货源\n更多▾\nРюкзак городской водонепроницаемый 15.6寸商务双肩包\noffer: OZ-2026-9015 · SKU 90154420\n莫斯科旗舰一店\n准备出售\n₽ 2,790\n₽ 3,890\n45\n780g\n16.5%\n¥ 64.00\n编辑\n同步\n货源\n更多▾\n共 1,284 条 · 每页 20 条\n上一页\n1\n2\n3\n...\n65\n下一页",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_7331051122252974530",
+      "title": "U-01 登录",
+      "text": "登录 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\n把 Ozon 店铺搬进一个中文工作台\n授权店铺后，一站式打通商品采集、AI 俄文 Listing、批量改价上架、FBS/rFBS 履约打单与 1688 采购闭环。\nauto_awesome\nAI 俄文精铺\n一键翻译生图与类目匹配\nlocal_shipping\n智能履约打单\nOGL 组包与云仓一键预报\nshield\n跟卖巡查踢跟\n多店利润核算与分时广告\n© 2026 Ozon ERP 跨境运营工作台 · 支持 Ozon / Wildberries 多店管理\nO\n欢迎登录工作台\n使用租户主账号或运营子账号登录\n密码登录\n验证码登录\n扫码登录\n手机号 / 邮箱\n登录密码\n记住我（7 天免登）\n忘记密码？\n立即登录\n注册新账号\ncalculate\n公开定价工具",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_10887711602464446278",
+      "title": "U-04 公开定价页",
+      "text": "公开定价器 — Ozon ERP\nO\nOzon 定价计算器\n免登录公开版\n参考汇率：1 CNY = 13.70 RUB\n登录工作台\n成本与利润参数\n输入变更自动重算\nOzon 类目与佣金档位\n消费电子 / 蓝牙耳机 · 售价 > 5000₽ (15.00%)\n家居生活 / 小家电 · 售价 1500~5000₽ (12.50%)\n采购价 (CNY)\n国内运费 (CNY)\n长 (mm)\n宽 (mm)\n高 (mm)\n重量 (g)\n跨境物流商\nOGL 陆运特快\n推荐\n时效 12-16 天 · 约 ¥ 16.40\nGUOO 专线\n时效 14-18 天 · 约 ¥ 18.20\nChinaPost 挂号\n时效 18-25 天 · 约 ¥ 14.90\nCEL 空运\n时效 8-12 天 · 约 ¥ 24.50\n划线折扣 (%)\n广告占比 (%)\n目标利润率 (%)\n测算结果\n正算售价\n反算利润\n建议售价（RUB）\n₽ 1,890\n划线价 ₽ 2,908\n折合 ¥ 137.96 · 预计净利润 ¥ 34.49 (25.0%)\n复制售价\n成本结构拆解\n采购 ¥ 43.50\n佣金 ¥ 20.69\n物流 ¥ 16.40\n利润 ¥ 34.49\n物流方案\n参考时效\n运费\n建议售价\nOGL 陆运特快\n12-16 天\n¥ 16.40\n₽ 1,890\nGUOO 专线\n14-18 天\n¥ 18.20\n₽ 1,925\nChinaPost 挂号\n18-25 天\n¥ 14.90\n₽ 1,860\nCEL 空运\n8-12 天\n¥ 24.50\n₽ 2,050",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_8482429772141959808",
+      "title": "U-08 任务中心",
+      "text": "任务中心 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\n跨境运营工作台\ndashboard\n大盘\ninventory_2\n商品\nreceipt_long\n订单\nlocal_offer\n促销\ncampaign\n广告\nlocal_shipping\n贴单预报\ntrending_up\n选品\nstorefront\n店铺\nwarehouse\n货源\nbuild\n工具\nworkspace_premium\n会员\nsettings\n设置\nhelp\n帮助中心\n莫斯科旗舰一店\nexpand_more\n1,200 毛豆\nVIP 月卡 · 剩余 18 天\n异步任务中心\n所有超过 2 秒的批量改价、SKU 上架、面单打印与导出任务均在此追踪进度与重试失败项\n刷新状态\n执行中\n#TSK-9942\n批量改价 · 128 个商品\n66% · 成功 84 / 失败 1 / 待处理 43\n取消\n部分失败\n#TSK-9938\nSKU 批量上架 · 300 个 SKU\n成功 296 /\n失败 4\n重试失败项\n已完成\n#TSK-9931\n打印面单 PDF · 45 单\n耗时 14s · 100% 成功\n下载 PDF\n历史任务记录\n共 186 条任务\n任务 ID\n业务类型\n所属店铺\n进度\n状态\n创建时间\n操作\n#TSK-9942\n批量改价\n莫斯科旗舰一店\n84 / 128\n执行中\n2026-11-20 21:48\n查看明细\n#TSK-9938\nSKU 批量上架\n圣彼得堡家居馆\n296 / 300\n部分失败\n2026-11-20 21:15\n查看\n重试失败项\n#TSK-9931\n面单打印\n莫斯科旗舰一店\n45 / 45\n成功\n2026-11-20 20:42\n下载结果",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_10365852039439535070",
+      "title": "U-09 消息中心",
+      "text": "消息中心 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\n跨境运营工作台\ndashboard\n大盘\ninventory_2\n商品\nreceipt_long\n订单\nstorefront\n店铺\nworkspace_premium\n会员\nsettings\n设置\nhelp\n帮助中心\n消息中心\n全部标为已读\n全部消息\n5\n系统公告\n1\n订单提醒\n2\n店铺健康\n1\n异步任务\n1\n叶卡捷琳堡优选 API 密钥校验失败\n店铺 Client-Id 1094823 返回 401 Unauthorized，订单与库存同步已暂停，请前往店铺管理更新 Api-Key。\n2026-11-20 21:30\n去处理\n【系统公告】Ozon 2026 冬季类目佣金表已同步更新\n消费电子、家居百货类目佣金档位已同步至定价器与利润计算器，点击查看最新费率明细。\n2026-11-20 18:00\n查看费率\n6 个待备货货件将在 4 小时内超时\n莫斯科旗舰一店有 6 笔 FBS 订单即将超过平台备货截止时间，请及时完成备货与面单打印。\n2026-11-20 16:45\n前往备货",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_6544050426429309256",
+      "title": "U-14 采集箱",
+      "text": "采集箱 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\n跨境运营工作台\ndashboard\n大盘\ninventory_2\n商品\nexpand_more\n在线商品\n采集箱\nAI 创建商品\nSKU 批量上架\n上架记录\n跟卖巡查\nreceipt_long\n订单\nlocal_offer\n促销\ncampaign\n广告\nstorefront\n店铺\nhelp\n帮助中心\n莫斯科旗舰一店\nexpand_more\n1,200 毛豆\n货源采集箱\n链接采集\n一键导入 Ozon (已选 2)\n全部 (186)\n1688 (94)\n淘宝/天猫 (42)\n拼多多 (28)\nOzon 跟卖 (22)\n1688\nTWS 降噪蓝牙耳机 数显版\n¥ 38.50\n3 个 SKU\n导入 Ozon\nAI 编辑\nOzon\n桌面超声波香薰加湿器\n¥ 26.00\n2 个 SKU\n导入 Ozon\nAI 编辑\n1688\n温控细口手冲咖啡壶 800ml\n¥ 92.00\n2 个 SKU\n导入 Ozon\nAI 编辑\n已导入\n15.6寸防泼水商务双肩包\n¥ 64.00\n4 个 SKU\n再次导入\nAI 编辑",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_8634127288471041760",
+      "title": "U-17 AI 创建商品向导",
+      "text": "AI 创建商品向导 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\ninventory_2\n商品 · AI 创建\nreceipt_long\n订单\nAI 创建商品（精铺向导）\n预计消耗：标题 2 毛豆 · 每图 5 毛豆\n✓\n1 选择货源\n›\n✓\n2 类目与属性\n›\n3\n3 AI 俄文文案\n›\n4\n4 图片处理\n›\n5\n5 价格与刊登\n步骤 3：AI 俄文标题与商品描述\n重新生成全部文案 (消耗 2 毛豆)\n俄文商品标题\n*\n74 / 200\nAI 重写\n中文对照：无线蓝牙耳机 TWS Pro 2 主动降噪版 蓝牙 5.3\n俄文详情描述（支持 SEO 关键词自动嵌入）\nБеспроводные наушники TWS Pro 2 оснащены системой активного шумоподавления ANC до 45 дБ, обеспечивая кристально чистый звук в метро и офисе. Время автономной работы с зарядным кейсом достигает 36 часов.\nOzon 搜索关键词标签\nнаушники беспроводные\nTWS шумоподавление\nBluetooth 5.3\n上一步\n保存草稿\n下一步：图片处理\nOzon 前台商品卡预览\n1 890 ₽\n2 990 ₽\nБеспроводные наушники TWS Pro 2 с активным шумоподавлением, Bluetooth 5.3\n类目：电子产品 / 蓝牙耳机 · 莫斯科旗舰一店",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_2913524755239049192",
+      "title": "U-20 SKU 批量上架",
+      "text": "SKU 批量上架 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\ninventory_2\n商品 · SKU 批量上架\nreceipt_long\n订单\nSKU 批量上架\n下载 Excel 模板\n文本粘贴\n上传 Excel (.xlsx)\n258846372,1890,OZ-2026-001\n884120319,1450,OZ-2026-002\n731209445,3680,OZ-2026-003\n610988120,2150,OZ-2026-004\n支持格式：SKU | SKU,售价 | SKU,售价,货号 | SKU,售价,划线价,货号。单次最多 300 个 SKU，提交间隔 3 分钟。\n上架参数配置\n目标店铺（多选）\n莫斯科旗舰一店、圣彼得堡家居馆（2 家）\n售价模式\n按输入固定价\n原价 × 倍数\n划线价比例 (%)\n货号生成规则\n前缀 + SKU\nSKU + 随机码\n水印模板\n不使用水印\n莫斯科旗舰店角标\n默认库存\n默认重量 (g)\n校验结果：\n有效 128\n无效 2\n预计消耗 0 毛豆 · 提交上架 (128)",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_4263318311646067571",
+      "title": "U-21 上架记录",
+      "text": "上架记录 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\ninventory_2\n商品 · 上架记录\n商品上架记录\n刷新状态\n批次 / 标题\n目标店铺\n通道类型\n状态\n进度\n失败原因\n创建时间\n操作\nSKU 批量上架 #IMP-4021\n圣彼得堡家居馆\nAPI\n部分失败\n126 / 128\n图片尺寸小于 200px (2)\n2026-11-20 20:15\n修复图片\n重试\n采集箱导入 #IMP-4019\n莫斯科旗舰一店\n插件\n成功\n45 / 45\n—\n2026-11-20 18:30\n查看明细",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_734320014961051911",
+      "title": "U-22 跟卖巡查",
+      "text": "跟卖巡查 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\ninventory_2\n商品 · 跟卖巡查\n跟卖巡查与踢跟\n巡查配置\n创建巡查任务\n巡查商品总数\n148\n今日巡查次数\n420\n今日成功踢跟\n19\n商品 / SKU\n我的价格\n跟卖最低价\n跟卖人数\n已踢次数\n最后巡查时间\n操作\n无线蓝牙耳机 TWS Pro 2\nSKU 88412031\n₽ 1,890\n₽ 1,750\n3\n5\n2026-11-20 21:40\n立即踢跟\n单次巡查",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_8106633049221477031",
+      "title": "U-24 我的订单（含详情抽屉 U-25）",
+      "text": "我的订单 (FBS/rFBS) — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\ninventory_2\n商品\nreceipt_long\n订单\nexpand_more\n我的订单\nFBP 订单\n退货申请\nOGL 组包\nlocal_shipping\n贴单预报\n我的订单（FBS / rFBS）\n同步订单\n拉取最新待备货\n导出\n全部 (335)\n等待备货\n32\n等待发运\n18\n运输中 (64)\n已签收 (210)\n已取消 (9)\n仲裁\n2\n已选\n2\n项\n一键备货\n打印面单\n标记颜色\n取消订单\n取消选择\n货件号 / 订单号\n店铺\n状态\n履约\n金额 ₽\n预估利润\n买家 / 仓库\n操作\n48219044-0021-1\n订单 48219044\n莫斯科旗舰一店\n等待备货\nFBS\n₽ 1,890\n+ ₽ 412\nИван П. · OGL 义乌仓\n备货\n详情\n48219018-0014-1\n订单 48219018\n圣彼得堡家居馆\n等待发运\nrFBS\n₽ 1,450\n- ₽ 85\nАнна К. · 深圳直发仓\n打印面单\n详情\n订单详情抽屉预览：48219044-0021-1\n等待备货\n汇率 2026-11-20 · 1 CNY = 13.70 RUB\n概览\n商品明细\n买家（脱敏）\n金额与利润\n物流轨迹\n操作日志\n货件金额\n₽ 1,890.00\n平台佣金\n- ₽ 283.50\n物流费用\n- ₽ 224.68\n预估净利润\n+ ₽ 412.00",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_17051218298497455193",
+      "title": "U-26 FBP 订单",
+      "text": "FBP 订单 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\nreceipt_long\n我的订单\nwarehouse\nFBP 订单\nFBP 订单（平台仓履约）\n同步 FBP 订单\n导出\n货件号\n店铺\n平台仓\n状态\n金额 ₽\n操作\nFBP-9901823-1\n莫斯科旗舰一店\n霍鲁格里诺仓 (FBO/FBP)\n已签收\n₽ 2,790\n货源\n详情",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_7039972515878950931",
+      "title": "U-27 退货申请",
+      "text": "退货申请 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\nreceipt_long\n我的订单\nassignment_return\n退货申请\n退货申请处理\n同步退货申请\n退货号 / 货件号\n原因\n金额 ₽\n状态\nRF-882910\n48218912-0011-1\n商品外包装破损\n₽ 1,450\n待处理\nRF-882704\n48217401-0002-1\n尺寸不合\n₽ 2,790\n已同意\n处理退货：RF-882910\n买家说明：「Коробка была помята при доставке, товар не поврежден, прошу частичную компенсацию.」\n补偿/退款金额 (₽)\n同意部分退款\n同意退货\n全额退款\n拒绝申请",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_18284965145696281956",
+      "title": "U-28 OGL 组包",
+      "text": "OGL 组包 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\nreceipt_long\n我的订单\npackage_2\nOGL 组包\nOGL 组包发运单\n+ 创建发运单（向导）\n发运单号\n仓库\n状态\n货件 / 容器\n出发日期\n配送方式\n操作\nCAR-20261120-08\nOGL 义乌集运仓\n已组包\n42 件 / 3 箱\n2026-11-21 10:00\nOGL 陆运特快\n下载货位标签\n拣货单\n打印",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_2229360481898974789",
+      "title": "U-39 待预报订单",
+      "text": "待预报订单 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\nlocal_shipping\n贴单预报\n云仓贴单与待预报订单\n批量校验并预报\n货件号\n店铺\n履约方式\n目标云仓\n预检状态\n操作\n48219044-0021-1\n莫斯科旗舰一店\n采购直发\n义乌云仓 A 区\n可预报\n立即预报",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_6077504918464751565",
+      "title": "U-32 促销活动",
+      "text": "促销活动 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\nlocal_offer\n促销活动\ncampaign\n广告\nOzon 促销活动\n同步平台活动\n平台活动 (8)\n自动添加规则\n促销中商品 (142)\n官方大促\n进行中\n黑色星期五 · 冬季大促专场\n2026-11-18 ~ 2026-11-30 · 折扣 ≥ 15%\n已参加\n42\n个商品 · 可参加候选\n128\n个\n查看候选\n一键参加\n加购折扣\n即将开始\n3C 数码品类日 · 满减补贴\n2026-11-22 ~ 2026-12-05 · 折扣 ≥ 10%\n已参加\n0\n个商品 · 可参加候选\n64\n个\n查看候选\n一键参加",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_2798661643241371920",
+      "title": "U-35 广告活动",
+      "text": "广告活动 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\ncampaign\n广告活动\nschedule\n分时策略\nOzon 广告活动\n+ 创建广告活动\n今日花费\n₽ 12,480\n总曝光\n184,200\n点击数\n6,447\nCTR\n3.50%\n广告订单\n89\nACOS\n7.4%\n活动名称\n店铺\n状态\n投放位置\n周预算 / 已花费\n操作\nTWS 蓝牙耳机 · 搜索词霸屏\n莫斯科旗舰一店\n投放中\n搜索 + 类目卡片\n₽ 50,000 / ₽ 18,420\n调预算\n详情",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_3378210585767573871",
+      "title": "U-38 分时策略",
+      "text": "分时策略 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\ncampaign\n广告活动\nschedule\n分时策略\n广告分时调价策略\n保存策略\n策略列表\n+ 新建\n莫斯科高峰加价策略\n已绑定 4 个活动\n启用\n夜间低预算防守\n已绑定 2 个活动\n停用\n24 小时分时出价系数轴（莫斯科时间 MSK）\n00:00-08:00 ×0.7\n08:00-17:00 ×1.0\n17:00-24:00 ×1.35\n时段\n出价系数\n动作\n00:00 - 08:00\n× 0.70\n低谷降价保曝光\n08:00 - 17:00\n× 1.00\n基准出价\n17:00 - 24:00\n× 1.35\n晚高峰抢占首页",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_14833197546094644566",
+      "title": "U-41 榜单选品",
+      "text": "榜单选品 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\ntrending_up\n榜单选品\nOzon 热销榜单选品\n按 30 日 GMV 降序\n按销量增速降序\n排名\n商品\n售价 ₽\n30 日销量\n30 日销售额\n增速\n操作\n1\nБеспроводные наушники TWS Pro 2\n₽ 1,890\n4,820\n₽ 9,109,800\n↑ 42.6%\n采集\n加入监控\n2\nУльтразвуковой увлажнитель воздуха\n₽ 1,450\n3,190\n₽ 4,625,500\n↑ 28.1%\n采集\n加入监控",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_10365852039439533707",
+      "title": "U-45 店铺列表",
+      "text": "店铺列表 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\nstorefront\n店铺列表\nanalytics\n经营分析\nOzon 店铺授权与健康管理\n批量校验\n+ 添加店铺\n店铺总数\n12\nAPI 异常\n1\n密钥将过期\n2\nCookie 失效\n3\n可添加额度\n8\n店铺名称\nClient-Id\nAPI 状态\nCookie\n账户余额\n操作\n★ 莫斯科旗舰一店\n1849201\n正常\n有效\n₽ 348,920\n校验 API\n编辑\n叶卡捷琳堡优选\n1094823\n失效\n已过期\n₽ 42,100\n更新密钥\n编辑",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_5502759651529802360",
+      "title": "U-47 经营分析",
+      "text": "经营分析 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\nstorefront\n店铺列表\nanalytics\n经营分析\n多店铺经营分析\n统计周期：2026-10-21 ~ 2026-11-20\n30日销售额\n₽ 12,480,900\n总订单数\n8,420\n客单价\n₽ 1,482\n退款率\n2.4%\n广告费占比\n7.8%\n热销商品 TOP 20 利润核算\n商品名称\n销量\n销售额 ₽\n净利率\nTWS Pro 2 降噪蓝牙耳机\n1,420\n₽ 2,683,800\n24.8%\n桌面超声波香薰加湿器\n980\n₽ 1,421,000\n21.5%",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_10795595775049682678",
+      "title": "U-50 1688 选品铺货",
+      "text": "1688 选品铺货 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\nwarehouse\n1688 选品铺货\n1688 跨境货源选品与采购\n已加入采集箱 8\n以图搜货源\n搜索 1688\n深圳工厂 TWS 主动降噪耳机\n¥ 35.00 ~ 42.00\n起订量 2 件 · 月销 1.2w+\n采集到采集箱\n铝合金折叠 LED 护眼台灯\n¥ 46.00 ~ 52.00\n起订量 1 件 · 月销 6,400+\n采集到采集箱",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_17007426083242579194",
+      "title": "U-59 会员中心",
+      "text": "会员中心 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\nworkspace_premium\n会员中心\nsettings\n设备与设置\n会员套餐与毛豆充值\n支持微信 / 支付宝 / 激活码兑换\n当前套餐：VIP 月卡\n剩余 18 天\n权益：最多 20 家店铺 · 每日上品 500 件 · 2 台在线设备\n毛豆积分余额\n1,200 毛豆\n今日 AI 文案/生图已消耗 48 毛豆\n立即充值\n小月卡\n¥ 99\n/ 月\n5 家店铺 · 200 上品/日\n选择套餐\n专业月卡\n推荐\n¥ 199\n/ 月\n20 家店铺 · 500 上品/日 · 赠送 500 毛豆\n续费当前套餐\n季卡\n¥ 499\n/ 季\n30 家店铺 · 1,000 上品/日 · 赠送 1,800 毛豆\n升级季卡\n企业年卡\n¥ 1,699\n/ 年\n100 家店铺 · 不限上品 · 10 台设备\n升级年卡\n卡密 / 激活码兑换\n立即兑换",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_8558161425795730689",
+      "title": "U-60 设备管理与账号设置",
+      "text": "设备管理与账号设置 — Ozon ERP 跨境运营工作台\nO\nOzon ERP\ndashboard\n大盘\nsettings\n设备与账号设置\n设备管理与账号安全\n当前设备数已达上限 2 / 2\n已授权登录设备\n设备名称\n设备 ID\n最近登录 IP\n最后活跃\n操作\nMacBook Pro · Chrome\n当前设备\ndev_89a1...f302\n114.242.18.90 (杭州)\n2026-11-20 21:55\n—\nWindows 运营台式机\ndev_42c8...b911\n114.242.18.94 (杭州)\n2026-11-20 18:10\n移除设备",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_17198667454535893547",
+      "title": "A-01 后台登录",
+      "text": "运营后台登录 — Ozon ERP Admin\nA\nOzon ERP 运营后台\n平台内部管理与风控审计\n生产\n管理员账号\n登录密码\nTOTP 动态口令（6 位）\n验证并进入后台\n已启用 IP 白名单校验\n仅限内部人员",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_1480337603304378759",
+      "title": "A-02 租户列表",
+      "text": "租户管理 — Ozon ERP 运营后台\nERP Admin\n生产\ngroup\n租户管理\ntune\n配置中心\npolicy\n审计日志\n租户管理\n审批中心 (2)\n审计日志\n管理员: ops_admin_01\n租户总数\n1,284\n活跃租户\n962\n试用中\n120\n已冻结\n8\n今日新增\n24\n租户 ID\n手机号 / 昵称\nVIP 等级\n毛豆\n店铺数\n状态\n操作\nT-10482\n138****8000\n陈志远跨境\n专业月卡\n1,200\n12\n正常\n详情\nshield\n冻结(需审批)",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_722883792544004662",
+      "title": "A-13 配置中心",
+      "text": "配置中心 — Ozon ERP 运营后台\nERP Admin\n生产\ngroup\n租户管理\ntune\n配置中心\npolicy\n审计日志\n平台全局配置中心\nshield\n保存并发布 (v2.14)\n类目佣金与档位\n物流商与价目表\nVIP 权益矩阵\n平台限流与限额\nOzon 类目佣金配置表\n类目名称\n售价区间\nFBS 佣金率\nFBO 佣金率\n消费电子 / 蓝牙耳机\n> 1,500 ₽\n15.00%\n14.00%\n家居生活 / 小家电\n1,500 ~ 5,000 ₽\n12.50%\n11.50%",
+      "description": ""
+    },
+    {
+      "name": "projects/10639690261979902214/screens/node_3378210585767572016",
+      "title": "A-19 审计日志",
+      "text": "审计日志 — Ozon ERP 运营后台\nERP Admin\n生产\ngroup\n租户管理\ntune\n配置中心\npolicy\n审计日志\n操作审计日志与变更 Diff\n全量不可篡改审计追踪\n时间\n管理员\n动作\n目标租户/对象\n原因\n结果\n2026-11-20 21:10:04\nops_admin_01\n调整毛豆余额 (+500)\nT-10482\n大客户活动补偿（审批 #APR-881）\n成功\n变更前 (Before)\n{ \"bean_balance\": 700, \"vip\": \"monthly\" }\n变更后 (After)\n{ \"bean_balance\": 1200, \"vip\": \"monthly\" }",
+      "description": ""
+    }
+  ]
+}

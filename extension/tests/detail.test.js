@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseHTML} from 'linkedom';
+import vm from 'node:vm';
+import fs from 'node:fs';
+test('detail profit form uses backend configuration, correct units and fractional margin',async()=>{
+ const {document}=parseHTML('<html><body></body></html>');let calls=[];
+ const context=vm.createContext({document});vm.runInContext(fs.readFileSync(new URL('../content/detail.js',import.meta.url),'utf8'),context);
+ context.OzonERPDetail.mount(document.body,{price:'100',detail:{currency:'CNY',metrics:{weight_g:150}}},async m=>{calls.push(m);return m.type==='DETAIL_CONFIG'?[{code:'real',name:'真实物流渠道'}]:{profit:'40',profit_rate:'0.4',fx_rate:'0.1',commission:'12',logistics_fee:'8',pickup_fee:'0',door_fee:'0'};});
+ await new Promise(r=>setImmediate(r));const select=document.querySelector('select');Object.defineProperty(select,'value',{value:'real',writable:true});
+ const inputs=[...document.querySelectorAll('input')];for(const input of inputs)if(input.value==='')input.value='10';
+ await document.querySelector('form').onsubmit({preventDefault(){}});const calc=calls.find(m=>m.type==='CALCULATE');assert.equal(calc.params.package_weight,'150');assert.equal(calc.params.logistics,'real');assert.equal(calc.params.sell_price,'100');assert.equal(calc.params.sell_price_currency,'CNY');assert.match(document.querySelector('.profit-summary').textContent,/4.00 CNY · 利润率 40.00%/);assert.match(document.querySelector('.breakdown').textContent,/采购成本100.00 RUB/);
+ inputs[0].oninput();assert.match(document.querySelector('.profit-summary').textContent,/重新测算/);assert.equal(document.querySelector('.breakdown').children.length,0);
+});
+
+test('detail calculator applies optional VAT once and sends parcel dimensions in cm',async()=>{
+ const {document}=parseHTML('<html><body></body></html>');
+ const context=vm.createContext({document});
+ vm.runInContext(fs.readFileSync(new URL('../content/detail.js',import.meta.url),'utf8'),context);
+ const calls=[];
+ const item={price:'202.25',detail:{currency:'CNY',metrics:{weight_g:300,length_mm:180,width_mm:90,height_mm:100}}};
+ context.OzonERPDetail.mount(document.body,item,async m=>{
+  if(m.type==='DETAIL_CONFIG')return [{code:'GLS'}];
+  calls.push(m.params);
+  return {profit:'100',profit_rate:'0.49',fx_rate:'0.1',commission:'20.225',logistics_fee:'0',pickup_fee:'0',door_fee:'0'};
+ });
+ await new Promise(resolve=>setImmediate(resolve));
+ Object.defineProperty(document.querySelector('select'),'value',{value:'GLS'});
+ document.querySelector('[aria-label="采购成本 (CNY)"]').value='0';
+ document.querySelector('[aria-label="平台佣金 (%)"]').value='10';
+ document.querySelector('[aria-label="其他费用 (%)"]').value='3';
+ const toggle=document.querySelector('input[type="checkbox"]');
+ const rate=[...document.querySelectorAll('label')].find(label=>label.textContent==='增值税率 (%)').querySelector('input');
+ const submit=()=>document.querySelector('form').onsubmit({preventDefault(){}});
+ await submit();
+ assert.equal(calls[0].other_rate,'3');
+ assert.match(document.querySelector('.profit-summary').textContent,/10.00 CNY · 利润率 49.00%/);
+ assert.deepEqual([calls[0].package_length,calls[0].package_width,calls[0].package_height],['18','9','10']);
+ assert.equal(rate.disabled,true);
+ toggle.checked=true;toggle.onchange();
+ await submit();
+ assert.equal(calls[1].other_rate,'25');
+ assert.match(document.querySelector('.breakdown').textContent,/跨境增值税444.95 RUB/);
+ assert.match(document.querySelector('.breakdown').textContent,/其他费用60.68 RUB/);
+ rate.value='8';rate.oninput();await submit();
+ assert.equal(calls[2].other_rate,'11');
+ rate.value='90';rate.oninput();await submit();
+ assert.equal(calls.length,3);
+ document.querySelector('header button').onclick();
+ assert.equal(toggle.checked,false);assert.equal(rate.disabled,true);assert.equal(rate.value,'22');
+});

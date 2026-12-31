@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+test('bridge rejects foreign windows, foreign origins and old token/API messages',async()=>{
+  let handler,runtime;const messages=[],posted=[];
+  const window={top:null,addEventListener:(_type,fn)=>handler=fn,postMessage:(data,origin)=>posted.push({data,origin})};window.top=window;
+  const chrome={runtime:{sendMessage:async msg=>{messages.push(msg);return {ok:true,data:{version:'1.1.0'}};},onMessage:{addListener:fn=>runtime=fn}}};
+  const origin='http://127.0.0.1:8080';
+  const context=vm.createContext({window,chrome,location:{origin},Map,setTimeout,clearTimeout});
+  vm.runInContext(fs.readFileSync(new URL('../content/bridge.js',import.meta.url),'utf8'),context);
+  const event=data=>({origin,source:window,data:{source:'erp-page',...data}});
+  await handler({...event({type:'PING'}),source:{}});await handler({...event({type:'PING'}),origin:'https://evil.example'});
+  await handler(event({type:'SESSION',payload:{token:'must-not-forward'}}));await handler(event({type:'API',path:'/api.user/info'}));
+  assert.equal(messages.length,0);
+  await handler(event({type:'PING',id:'ping-1'}));assert.equal(messages.length,1);assert.equal(posted[0].data.type,'PONG');
+  let result;assert.equal(runtime({type:'REQUEST_TICKET',request:{id:'task-1',method:'POST',path:'/api.chrome/collect'}},{},res=>result=res),true);
+  assert.equal(posted.at(-1).data.type,'TICKET_REQUEST');
+  await handler({...event({type:'TICKET_RESULT',id:'task-1',ok:true,ticket:'malicious'}),source:{}});assert.equal(result,undefined);
+  await handler(event({type:'TICKET_RESULT',id:'task-1',ok:true,ticket:'valid-once'}));assert.equal(result.ticket,'valid-once');
+});

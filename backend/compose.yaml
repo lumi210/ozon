@@ -1,0 +1,131 @@
+name: ozon-erp
+x-runtime: &runtime
+  build: .
+  image: ozon-erp-backend:local
+  restart: unless-stopped
+  init: true
+  env_file: .env
+  environment: &environment
+    APP_ENV: production
+    HTTP_ADDR: 0.0.0.0:8080
+    ADMIN_HTTP_ADDR: 0.0.0.0:8081
+    DB_DRIVER: mysql
+    DB_DSN: erp:${MYSQL_PASSWORD:?generate .env}@tcp(mysql:3306)/erp?parseTime=true&loc=UTC&charset=utf8mb4
+    ADMIN_DB_DSN: erpadmin:${ADMIN_MYSQL_PASSWORD:?generate .env}@tcp(admin-db:3306)/erp_admin?parseTime=true&loc=UTC&charset=utf8mb4
+    REDIS_URL: redis://:${REDIS_PASSWORD:?generate .env}@redis:6379/0
+    RABBITMQ_URL: amqp://erp:${RABBITMQ_PASSWORD:?generate .env}@rabbitmq:5672/
+    DATA_DIR: /app/data
+    RUN_WORKER: "false"
+  volumes: [files:/app/data]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+services:
+  mysql:
+    image: mysql:8.0.40
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: erp
+      MYSQL_USER: erp
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?generate .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?generate .env}
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci]
+    volumes: [mysql:/var/lib/mysql]
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -u erp -D erp -e "SELECT 1" >/dev/null 2>&1']
+      interval: 10s
+      timeout: 5s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: [redis-server, --appendonly, "yes", --requirepass, '${REDIS_PASSWORD:?generate .env}']
+    environment: {REDIS_PASSWORD: '${REDIS_PASSWORD}'}
+    volumes: [redis:/data]
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  rabbitmq:
+    image: rabbitmq:4.0-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: erp
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?generate .env}
+    volumes: [rabbitmq:/var/lib/rabbitmq]
+    healthcheck:
+      test: [CMD, rabbitmq-diagnostics, -q, ping]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+  migrate:
+    <<: *runtime
+    restart: "no"
+    command: [/app/migrator]
+    environment:
+      <<: *environment
+      MIGRATION_URL: mysql://erp:${MYSQL_PASSWORD}@tcp(mysql:3306)/erp?multiStatements=true
+    depends_on:
+      mysql: {condition: service_healthy}
+  api:
+    <<: *runtime
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/readyz]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+  worker:
+    <<: *runtime
+    command: [/app/worker]
+    depends_on:
+      api: {condition: service_healthy}
+    stop_grace_period: 45s
+  cron:
+    <<: *runtime
+    command: [/app/cron]
+    depends_on:
+      api: {condition: service_healthy}
+  admin-db:
+    image: mysql:8.0.40
+    profiles: [admin]
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: erp_admin
+      MYSQL_USER: erpadmin
+      MYSQL_PASSWORD: ${ADMIN_MYSQL_PASSWORD:?generate .env}
+      MYSQL_ROOT_PASSWORD: ${ADMIN_MYSQL_ROOT_PASSWORD:?generate .env}
+    volumes: [admin-mysql:/var/lib/mysql]
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -u erpadmin -D erp_admin -e "SELECT 1" >/dev/null 2>&1']
+      interval: 10s
+      timeout: 5s
+      retries: 20
+  admin-migrate:
+    <<: *runtime
+    profiles: [admin]
+    restart: "no"
+    command: [/app/migrator, -admin]
+    environment:
+      <<: *environment
+      MIGRATION_URL: mysql://erpadmin:${ADMIN_MYSQL_PASSWORD}@tcp(admin-db:3306)/erp_admin?multiStatements=true
+    depends_on:
+      admin-db: {condition: service_healthy}
+  adminapi:
+    <<: *runtime
+    profiles: [admin]
+    command: [/app/adminapi]
+    ports: ["127.0.0.1:8081:8081"]
+    depends_on:
+      api: {condition: service_healthy}
+      admin-migrate: {condition: service_completed_successfully}
+volumes:
+  mysql:
+  admin-mysql:
+  redis:
+  rabbitmq:
+  files:

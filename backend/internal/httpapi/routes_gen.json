@@ -1,0 +1,1766 @@
+[
+  {
+    "method": "POST",
+    "path": "/api.auth/login",
+    "title": "账号密码登录",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.auth/send_sms_code",
+    "title": "发送短信验证码",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.auth/register",
+    "title": "注册",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.auth/forget_password",
+    "title": "找回密码",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.auth/sso_login",
+    "title": "SSO 票据登录",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.menu/all",
+    "title": "菜单与权限码",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.user/info",
+    "title": "当前用户信息（VIP/毛豆/额度）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.user/update_user_info",
+    "title": "修改资料",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.user/change_password",
+    "title": "修改密码",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.user/logout",
+    "title": "登出",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.user/get_ykt_code",
+    "title": "获取云仓/第三方绑定码",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.user/set_referrer",
+    "title": "绑定邀请码",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.user/score_logs",
+    "title": "毛豆流水",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.user/redeem_vip_code",
+    "title": "兑换 VIP 激活码",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.user/redeem_union_vip_code",
+    "title": "兑换联合会员码",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.user/redeem_score_card",
+    "title": "卡密兑换毛豆",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.user/vip_redeem_records",
+    "title": "激活码使用记录",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.device/get_device_list",
+    "title": "设备列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.device/get_device_limit",
+    "title": "设备上限",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.device/remove_device",
+    "title": "移除设备",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.device/send_sms_code",
+    "title": "设备验证短信",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.delegation/list",
+    "title": "子账号列表",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.delegation/switch_account",
+    "title": "切换到子账号",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.config/get_ozon_cate_commission",
+    "title": "类目佣金档位树（`label/value/cate_id/children`，档位值 `序号,费率`）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.config/get_ozon_logistics",
+    "title": "物流商（OGL/GUOO/ChinaPost/CEL + logo）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.config/get_advertising",
+    "title": "广告位与首页入口配置",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.config/get_plugin_url",
+    "title": "插件下载地址",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.config/get_plugin_version",
+    "title": "插件最新版本（`{\"version\":\"3.4.0\"}`）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.exchange_rate/index",
+    "title": "汇率（`RUBBYN/RUBCNY/RUBEUR/RUBKZT/RUBUSD`）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon/category",
+    "title": "Ozon 类目树",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon/category_version",
+    "title": "类目版本号（用于缓存失效）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon/attribute",
+    "title": "类目属性与字典值",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon/brand_search",
+    "title": "品牌搜索",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon/match_category",
+    "title": "商品→类目匹配",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.shop/lists",
+    "title": "店铺列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.shop/stats",
+    "title": "店铺统计",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop/add",
+    "title": "新增/编辑店铺",
+    "async": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/api.shop/delete",
+    "title": "删除店铺",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop/check_api",
+    "title": "API 健康检查",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop/check_cookie",
+    "title": "Cookie 健康检查",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop/set_notify",
+    "title": "开关通知订阅",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop/check_notify",
+    "title": "批量校验订阅",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.shop/sync_balance",
+    "title": "同步余额",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop/sync_warehouse",
+    "title": "同步仓库",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop/sync_single_product_limit",
+    "title": "同步商品限额",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop/bind_watermark",
+    "title": "绑定水印",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.shop/seller_analytics",
+    "title": "店铺经营分析",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.shop/seller_analytics_chart",
+    "title": "分析趋势",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.shop/cloud_profile",
+    "title": "云仓档案读取/保存",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop/cloud_profile",
+    "title": "云仓档案读取/保存",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop/cloud_bind_warehouse",
+    "title": "绑定云仓仓库",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop/set_cloud_wh",
+    "title": "开关云仓（form）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.shop_group/lists",
+    "title": "分组列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.shop_group/simple_lists",
+    "title": "分组简表",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop_group/add",
+    "title": "新建分组",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop_group/edit",
+    "title": "编辑分组",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop_group/add_members",
+    "title": "添加店铺",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop_group/edit_members",
+    "title": "重设成员",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop_group/set_default",
+    "title": "设为默认",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop_group/batch_delete",
+    "title": "批量删除",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.shop_group/auto_stock_logs",
+    "title": "自动库存日志",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.shop_group/retry_auto_stock",
+    "title": "重试自动库存",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.product.online/lists",
+    "title": "列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.product.online/get_counts",
+    "title": "状态计数",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/update_prices",
+    "title": "批量改价",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/update_stock",
+    "title": "改单个库存",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/batch_update_stock",
+    "title": "批量改库存",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/one_click_update_stock",
+    "title": "全量改库存",
+    "async": true
+  },
+  {
+    "method": "GET",
+    "path": "/api.product.online/get_stock",
+    "title": "实时库存",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/batch_update_weight",
+    "title": "批量改重量",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/archive",
+    "title": "批量归档",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/unarchive",
+    "title": "批量恢复",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/delete_products",
+    "title": "删除商品",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/reshelf",
+    "title": "下架重上",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/sync_product",
+    "title": "商品搬家",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/sync_product_now",
+    "title": "实时同步单商品",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/sync_shop",
+    "title": "同步整店",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/update_images",
+    "title": "更新图片",
+    "async": true
+  },
+  {
+    "method": "GET",
+    "path": "/api.product.online/get_product_images",
+    "title": "读取图片",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/repair_images",
+    "title": "修复图片",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.online/save_source_info",
+    "title": "保存货源",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.product.collect/lists",
+    "title": "采集箱列表（`platform,keyword`）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.product.collect/detail",
+    "title": "采集详情",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.collect/import_ozon",
+    "title": "一键导入 Ozon",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.collect/save_draft",
+    "title": "保存草稿",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.collect/update_remark",
+    "title": "修改备注",
+    "async": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/api.product.collect/del",
+    "title": "删除采集项",
+    "async": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/api.product.collect/delete_draft",
+    "title": "删除草稿",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.collect/clear_collect_box",
+    "title": "清空采集箱",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.product.favorite/lists",
+    "title": "收藏列表",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.favorite/edit_import",
+    "title": "收藏批量导入",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.favorite/export",
+    "title": "导出收藏",
+    "async": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/api.product.favorite/del",
+    "title": "删除收藏",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.favorite/clear",
+    "title": "清空收藏",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.product.import_logs/index",
+    "title": "上架记录列表（`shop_id,import_status,type,date_range`）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.import_logs/repair_images",
+    "title": "修复图片",
+    "async": true
+  },
+  {
+    "method": "DELETE",
+    "path": "/api.product.import_logs/delete",
+    "title": "删除记录",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.product.import_logs/cookie_payload",
+    "title": "获取 Cookie 上架载荷（插件执行）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.import_logs/cookie_result",
+    "title": "回写 Cookie 上架结果",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ailisting.draft/lists",
+    "title": "AI 精铺草稿列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ailisting.draft/fee_info",
+    "title": "预估毛豆消耗",
+    "async": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/api.ailisting.draft/delete",
+    "title": "删除草稿",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ai/generate_batch",
+    "title": "批量生成商品信息",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.ai/generate_goods_info",
+    "title": "单商品信息生成（俄文标题/描述/属性）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ai/translate",
+    "title": "文本翻译（中↔俄）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ai/translate_images",
+    "title": "图片文字翻译",
+    "async": true
+  },
+  {
+    "method": "GET",
+    "path": "/api.ai/translate_images_result",
+    "title": "翻译结果（`log_id`）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ai/generate_image",
+    "title": "生成商品图",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.ai/generate_product_from_image",
+    "title": "图片→商品草稿",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ai/images_history",
+    "title": "图片历史/批次",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ai/images_by_batch",
+    "title": "图片历史/批次",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ai/retry_failed_images",
+    "title": "失败重试",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ai/retry_rich_text",
+    "title": "失败重试",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ai/batch_status",
+    "title": "批次状态",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ai/get_image_task_status",
+    "title": "批次状态",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ai/generate_video",
+    "title": "生成视频",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ai/get_video_task_status",
+    "title": "视频任务状态",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ai/image_fee_info",
+    "title": "计费信息",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ai/video_fee_info",
+    "title": "计费信息",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.upload/user",
+    "title": "通用图片上传",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.upload/video",
+    "title": "视频上传",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.upload/ozon_json_video",
+    "title": "Ozon 视频 JSON 提交",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.upload/meitu",
+    "title": "第三方图片服务回传",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.upload/yiketu",
+    "title": "第三方图片服务回传",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.watermark/templates",
+    "title": "模板列表",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.watermark/create",
+    "title": "新建模板",
+    "async": false
+  },
+  {
+    "method": "PUT",
+    "path": "/api.watermark/update",
+    "title": "更新模板",
+    "async": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/api.watermark/delete",
+    "title": "删除模板",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.watermark/apply",
+    "title": "批量应用水印",
+    "async": true
+  },
+  {
+    "method": "GET",
+    "path": "/api.watermark/logs",
+    "title": "处理日志",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.product.actions/action_list",
+    "title": "活动列表（`title,action_type,status,date`）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.product.actions/product_list",
+    "title": "活动商品/候选商品",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.actions/product_add",
+    "title": "添加商品到活动",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.actions/product_delete/:id",
+    "title": "从活动移除",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.actions/activate",
+    "title": "参加活动（见 ozon_action）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.actions/sync_actions",
+    "title": "同步活动",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.actions/refresh_actions",
+    "title": "刷新候选",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.actions/change_auto_delete",
+    "title": "自动删促销开关",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.actions/delete_all",
+    "title": "全部退出",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.ozon_action/actions",
+    "title": "平台活动列表",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.ozon_action/candidates",
+    "title": "候选商品",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.ozon_action/products",
+    "title": "活动内商品",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.ozon_action/activate",
+    "title": "参加",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.ozon_action/deactivate",
+    "title": "退出",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.ozon_action/autoAddProductsList",
+    "title": "自动添加规则列表",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.ozon_action/updateAutoAddProducts",
+    "title": "更新规则",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.ozon_action/autoAddProductCandidates",
+    "title": "自动候选",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.product.ozon_action/deleteAutoAddProducts",
+    "title": "删除规则",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.product.ozon_action/promotionLogs",
+    "title": "促销日志",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.kick_follow_sell/watch_list",
+    "title": "巡查商品列表",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.kick_follow_sell/watch_add",
+    "title": "加入巡查（`ids[]`）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.kick_follow_sell/watch_remove",
+    "title": "移出巡查",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.kick_follow_sell/create",
+    "title": "创建巡查任务（`shop_id,skus,kick_mode`）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.kick_follow_sell/refresh",
+    "title": "刷新结果（插件回传摘要）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.kick_follow_sell/tasks",
+    "title": "任务记录",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.kick_follow_sell/cancel",
+    "title": "停止任务",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.kick_follow_sell/config",
+    "title": "巡查配置（间隔/并发/踢跟模式）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozon/lists",
+    "title": "列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozon/get_counts",
+    "title": "状态计数",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozon/cancel_reasons",
+    "title": "取消原因字典",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/sync_order",
+    "title": "同步所选",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/sync_shop_order",
+    "title": "同步店铺历史",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/pull_shop_new_order",
+    "title": "拉最新待备货",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/ship_order",
+    "title": "单笔备货",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/one_click_ship",
+    "title": "一键备货",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/split_order",
+    "title": "拆分货件",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/cancel_order",
+    "title": "取消",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/print_label_create",
+    "title": "创建面单任务",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/print_label_get",
+    "title": "取面单结果",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozon/export_fields",
+    "title": "导出字段",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/export",
+    "title": "导出 Excel",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/update_product_source",
+    "title": "订单货源",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/update_color_tag",
+    "title": "颜色标记",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozon_fbp/lists",
+    "title": "FBP 列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozon_fbp/get_count",
+    "title": "计数",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon_fbp/sync_posting",
+    "title": "同步所选",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon_fbp/sync_shop_posting",
+    "title": "同步店铺",
+    "async": true
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozon_fbp/export_fields",
+    "title": "导出字段",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon_fbp/export",
+    "title": "导出",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon_fbp/update_color_tag",
+    "title": "颜色标记",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon_fbp/update_product_source",
+    "title": "货源",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.refund/list",
+    "title": "退货列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.refund/detail",
+    "title": "退货详情",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.refund/sync",
+    "title": "同步退货",
+    "async": true
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.refund/action",
+    "title": "同意/拒绝/部分/全额",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.refund/batch_delete",
+    "title": "删除本地记录",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.message/send",
+    "title": "发送消息",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.message/template_list",
+    "title": "模板列表",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.message/update_content",
+    "title": "更新模板内容",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.message/update_auto_send",
+    "title": "自动发送开关",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.message/update_shops",
+    "title": "模板适用店铺",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.message/send_record_list",
+    "title": "发送记录",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozon_customer_mark/lists",
+    "title": "黑名单列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozon_customer_mark/reasons",
+    "title": "标记原因字典",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon_customer_mark/save",
+    "title": "添加/更新（form）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon_customer_mark/batch_remove",
+    "title": "批量移除（form）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.color/lists",
+    "title": "颜色标签配置",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.color/update",
+    "title": "保存颜色标签",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozonCarriage/lists",
+    "title": "发运单列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozonCarriage/get",
+    "title": "发运详情",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozonCarriage/postings",
+    "title": "待组包货件",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozonCarriage/delivery_list",
+    "title": "配送方式",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozonCarriage/pass_list",
+    "title": "历史通行证",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozonCarriage/documents",
+    "title": "货位标签/拣货单 PDF",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozonCarriage/check",
+    "title": "提交前校验",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozonCarriage/submit",
+    "title": "创建/确认发运单",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozonCarriage/sync_shop",
+    "title": "同步店铺发运单",
+    "async": true
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozon/cloud_forecast_lists",
+    "title": "待预报列表",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/cloud_forecast_precheck",
+    "title": "预报前校验（余额/仓库/库存）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/cloud_forecast_submit",
+    "title": "提交预报",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.order.ozon/cloud_forecast_assert",
+    "title": "预报结果确认",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.order.ozonCloudForecast/lists",
+    "title": "预报记录",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon_ad/campaigns",
+    "title": "活动列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon_ad/campaign_detail",
+    "title": "活动详情 + 统计",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon_ad/campaign_products",
+    "title": "活动商品",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/campaign_create",
+    "title": "创建活动",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/campaign_switch",
+    "title": "启停",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/campaign_budget",
+    "title": "调整预算",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/campaign_sync",
+    "title": "同步活动与统计",
+    "async": true
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon_ad/options",
+    "title": "创建参数枚举（策略/位置）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon_ad/product_candidates",
+    "title": "可推广商品",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/product_add",
+    "title": "添加商品",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/product_remove",
+    "title": "移除商品",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/product_bid",
+    "title": "改出价",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon_ad/cpo_list",
+    "title": "CPO 列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon_ad/cpo_candidates",
+    "title": "CPO 候选",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/cpo_enable",
+    "title": "CPO 开关",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/cpo_disable",
+    "title": "CPO 开关",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/cpo_carrots_enable",
+    "title": "胡萝卜（评价推广）开关",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/disable",
+    "title": "胡萝卜（评价推广）开关",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/cpo_remove",
+    "title": "移除 CPO",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon_ad/stat_summary",
+    "title": "统计汇总",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon_ad/stat_trend",
+    "title": "趋势",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon_ad/schedule_strategy_list",
+    "title": "分时策略列表",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/schedule_strategy_save",
+    "title": "保存策略",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/schedule_strategy_delete",
+    "title": "删除策略",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/schedule_strategy_bind",
+    "title": "绑定活动",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.ozon_ad/schedule_strategy_unbind",
+    "title": "解绑",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon_ad/schedule_strategy_campaigns",
+    "title": "已绑活动",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.ozon_ad/schedule_strategy_logs",
+    "title": "执行日志",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.selection.top/lists",
+    "title": "榜单商品",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.selection.category/lists",
+    "title": "类目分析",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.selection.keyword/reverse",
+    "title": "关键词反查/翻译",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.selection.index/overview",
+    "title": "选品概览",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.selection.follow/edit",
+    "title": "跟卖监控编辑",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.selection.follow/import",
+    "title": "批量导入监控",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.selection.plugin/rule_list",
+    "title": "采集规则下发",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.source.ali1688/auth_url",
+    "title": "获取 1688 授权链接",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.source.ali1688/accounts",
+    "title": "已授权账号",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.source.ali1688/check_valid_account",
+    "title": "校验授权",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.ali1688/delete_account",
+    "title": "删除账号",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.ali1688/collect",
+    "title": "采集 1688 商品",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.ali1688/sync_orders",
+    "title": "同步采购订单",
+    "async": true
+  },
+  {
+    "method": "GET",
+    "path": "/api.source.ali1688/pay_url",
+    "title": "获取付款链接",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.source.ali1688/logistics_trace",
+    "title": "物流轨迹",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.source.ali1688/urge_delivery",
+    "title": "催发货",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.source.purchase/order_list",
+    "title": "采购单列表",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.purchase/link_posting",
+    "title": "关联 Ozon 货件",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.purchase/unlink_posting",
+    "title": "取消关联",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.pdd/order_import",
+    "title": "PDD 订单导入",
+    "async": true
+  },
+  {
+    "method": "GET",
+    "path": "/api.source.demand/lists",
+    "title": "采购需求列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.source.demand/goods",
+    "title": "需求明细",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.demand/cancel",
+    "title": "取消需求",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.goods/lists",
+    "title": "货源库列表",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.goods/save",
+    "title": "保存货源",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.goods/batch_save",
+    "title": "批量保存",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.goods/import",
+    "title": "导入（xlsx）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.goods/import_template",
+    "title": "下载模板",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.goods/import_legacy",
+    "title": "历史数据导入",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.source.goods/delete",
+    "title": "删除货源",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.tool/calc_profit",
+    "title": "定价器（正向算售价/利润）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.tool/calc_cp_profit",
+    "title": "利润计算器（反算）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.tool/calc_logistics",
+    "title": "物流费用试算",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.tool/calc_ChinaPost",
+    "title": "中国邮政专线试算",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.tool/get_category_by_sku",
+    "title": "SKU/链接→类目匹配",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.pay/create",
+    "title": "创建充值订单（`channel,amount`）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.pay/query",
+    "title": "查询支付状态（`pay_id`）",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.async_task/lists",
+    "title": "任务列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.async_task/batch_status",
+    "title": "任务进度（`task_id`）",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.async_task/cancel",
+    "title": "取消任务",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.async_task/retry",
+    "title": "重试失败项",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.notification/lists",
+    "title": "站内信列表",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.notification/unread_count",
+    "title": "未读数",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.notification/latest_system_notice",
+    "title": "最新公告",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.notification/mark_read",
+    "title": "标记已读",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.notification/mark_all_read",
+    "title": "全部已读",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.dashboard/index",
+    "title": "大盘数据",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.datascreen/stats",
+    "title": "大屏汇总",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.datascreen/orders",
+    "title": "大屏订单",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.datascreen/trends",
+    "title": "趋势",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.datascreen/topproductsapi",
+    "title": "商品 TOP",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.datascreen/topcategoriesapi",
+    "title": "品类 TOP",
+    "async": false
+  },
+  {
+    "method": "GET",
+    "path": "/api.datascreen/topshopsapi",
+    "title": "店铺 TOP",
+    "async": false
+  },
+  {
+    "method": "POST",
+    "path": "/api.auth/refresh",
+    "title": "刷新会话",
+    "async": false
+  }
+]

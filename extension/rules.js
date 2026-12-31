@@ -1,0 +1,20 @@
+import {send} from './shared.js';
+import {RANGE_FIELDS,normalizeRule} from './collection-rules.js';
+const $=id=>document.getElementById(id);let rules=[],editing='',context='';
+for(const [key,label,unit,max] of RANGE_FIELDS){
+ const row=document.createElement('div'),caption=document.createElement('label');caption.textContent=label+(unit?'（'+unit+'）':'');row.appendChild(caption);const range=document.createElement('div');range.className='rule-range';
+ for(const bound of ['min','max']){const input=document.createElement('input');input.id=key+'_'+bound;input.type='number';input.min=key==='turnover_pct'?'-100':'0';input.step='any';if(max)input.max=String(max);input.placeholder=bound==='min'?'最小值':'最大值';input.setAttribute('aria-label',label+(bound==='min'?'最小值':'最大值'));range.appendChild(input);if(bound==='min'){const to=document.createElement('span');to.textContent='至';range.appendChild(to);}}
+ row.appendChild(range);$('rangeFields').appendChild(row);
+}
+function edit(rule){editing=rule?.id||'';$('editorTitle').textContent=rule?'编辑采集规则':'新增采集规则';$('ruleName').value=rule?.name||'';$('ruleTag').value=rule?.tag||'';$('rulePriority').value=rule?.priority??0;$('ruleColor').value=rule?.color||'#eaf3ff';$('useColor').checked=!!rule?.color;$('ruleEnabled').value=rule?.enabled===false?'no':'yes';$('ruleFavorite').value=rule?.autoFavorite?'yes':'no';$('ruleBrand').value=rule?.brand||'any';$('ruleCurrency').value=rule?.currency||'CNY';$('ruleFulfillment').value=rule?.fulfillment||'any';$('ruleFollowerScope').value=rule?.followerScope||'total';for(const [key] of RANGE_FIELDS)for(const bound of ['min','max'])$(key+'_'+bound).value=rule?.ranges?.[key]?.[bound]??'';$('ruleError').textContent='';$('editor').showModal();}
+async function save(list){const d=await send({type:'SAVE_COLLECTION_RULES',rules:list,context});rules=d.rules;render();$('notice').textContent='已保存。商品采集、识图采集和页面助手都会按这些规则筛选。';}
+function render(){
+ $('rulesList').replaceChildren();if(!rules.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='暂无规则，采集时不筛选。点击新增规则开始设置。';tr.appendChild(td);$('rulesList').appendChild(tr);}
+ for(const r of [...rules].sort((a,b)=>b.priority-a.priority)){const tr=document.createElement('tr');if(r.color)tr.style.backgroundColor=r.color;
+  for(const text of [r.name+' / '+r.tag,String(r.priority),r.enabled?'已启用':'已停用',r.autoFavorite?'是':'否']){const td=document.createElement('td');td.textContent=text;tr.appendChild(td);}
+  const actions=document.createElement('td');for(const [label,fn] of [['编辑',()=>edit(r)],[r.enabled?'停用':'启用',()=>save(rules.map(x=>x.id===r.id?{...x,enabled:!x.enabled}:x))],['删除',()=>{if(confirm('删除采集规则「'+r.name+'」？'))return save(rules.filter(x=>x.id!==r.id));}]]){const button=document.createElement('button');button.textContent=label;button.onclick=async()=>{try{await fn();}catch(e){$('notice').textContent=e.message;}};actions.appendChild(button);}tr.appendChild(actions);$('rulesList').appendChild(tr);
+ }
+}
+$('newRule').onclick=()=>edit();for(const id of ['closeEditor','cancelEditor'])$(id).onclick=()=>$('editor').close();
+$('ruleForm').onsubmit=async e=>{e.preventDefault();$('saveRule').disabled=true;try{const ranges={};for(const [key] of RANGE_FIELDS)ranges[key]={min:$(key+'_min').value,max:$(key+'_max').value};const rule=normalizeRule({id:editing||undefined,name:$('ruleName').value,tag:$('ruleTag').value,priority:$('rulePriority').value,color:$('useColor').checked?$('ruleColor').value:'',enabled:$('ruleEnabled').value==='yes',autoFavorite:$('ruleFavorite').value==='yes',brand:$('ruleBrand').value,currency:$('ruleCurrency').value,fulfillment:$('ruleFulfillment').value,followerScope:$('ruleFollowerScope').value,ranges});await save(editing?rules.map(x=>x.id===editing?rule:x):[...rules,rule]);$('editor').close();}catch(e){$('ruleError').textContent=e.message;}finally{$('saveRule').disabled=false;}};
+send({type:'GET_COLLECTION_RULES'}).then(d=>{rules=d.rules;context=d.context;render();$('notice').textContent='当前账号 '+d.account+' · 已保存 '+rules.length+' 条规则';}).catch(e=>{$('notice').textContent=e.message;$('newRule').disabled=true;});

@@ -1,0 +1,21 @@
+DROP TABLE IF EXISTS payment_receipt;
+DROP TABLE IF EXISTS shop_lease;
+DROP TABLE IF EXISTS refresh_history;
+DROP TABLE IF EXISTS bean_hold;
+DROP TABLE IF EXISTS scheduled_run;
+DROP TABLE IF EXISTS sync_cursor;
+ALTER TABLE purchase_order DROP INDEX purchase_tenant_order, ADD UNIQUE INDEX uk_platform_order (platform,order_no);
+ALTER TABLE idempotency DROP INDEX idem_expire, DROP COLUMN http_status, DROP COLUMN request_hash;
+ALTER TABLE outbox DROP COLUMN published_at, DROP COLUMN available_at, DROP COLUMN task_id;
+ALTER TABLE async_task_item DROP INDEX task_target, DROP COLUMN remote_id, DROP COLUMN attempt;
+ALTER TABLE async_task DROP INDEX task_biz_status, DROP INDEX task_status_lease, DROP COLUMN attempt, DROP COLUMN trace_id, DROP COLUMN lease_owner, DROP COLUMN lease_until;
+ALTER TABLE ozon_event DROP INDEX event_dedup, DROP COLUMN payload_hash;
+ALTER TABLE ad_cpo_product DROP INDEX ad_cpo_user, DROP COLUMN user_id;
+ALTER TABLE ad_campaign_product DROP INDEX ad_product_user, DROP COLUMN user_id;
+ALTER TABLE promotion_action_product DROP INDEX promotion_product_user, DROP COLUMN user_id;
+ALTER TABLE promotion_action DROP INDEX promotion_user, DROP COLUMN user_id;
+ALTER TABLE vip_plan DROP COLUMN level;
+ALTER TABLE user_session DROP COLUMN used_refresh_hashes;
+ALTER TABLE `order` DROP COLUMN fx_date, DROP COLUMN fx_rate, DROP COLUMN fx_pair, DROP COLUMN parent_posting;
+ALTER TABLE shop DROP INDEX shop_live_client, DROP COLUMN live_client, DROP COLUMN cloud_profile_json, DROP COLUMN ad_client_secret_enc, DROP COLUMN ad_client_id_enc, DROP COLUMN cred_key_id,
+  ADD UNIQUE INDEX uk_user_client (user_id,api_client_id,deleted_at);

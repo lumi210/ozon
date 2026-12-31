@@ -1,0 +1,129 @@
+{
+  "manifest_version": 3,
+  "name": "大白鹅 助手（自研适配版）",
+  "description": "商品采集、Ozon 识图结果、跟卖巡查、卖家填表辅助与店铺授权，对接自建 ERP",
+  "version": "1.9.39",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://ozon.zunkeglobal.com/*",
+    "http://localhost:5173/*",
+    "http://localhost:8080/*",
+    "http://127.0.0.1:8080/*",
+    "https://*.ozon.ru/*",
+    "https://*.ozonru.cn/*",
+    "https://*.ozon.kz/*",
+    "https://*.ozon.by/*",
+    "https://*.1688.com/*",
+    "https://item.taobao.com/*",
+    "https://detail.tmall.com/*",
+    "https://mobile.yangkeduo.com/*",
+    "https://*.pinduoduo.com/*",
+    "https://item.jd.com/*",
+    "https://aliexpress.ru/*",
+    "https://*.amazon.com/*",
+    "https://*.wildberries.ru/*",
+    "http://127.0.0.1:5173/*",
+    "https://*.aliexpress.com/*",
+    "https://seller.lotmi.cn/*",
+    "https://api.seller.lotmi.cn/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "大白鹅 助手"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ozon.zunkeglobal.com/*",
+        "http://localhost:5173/*",
+        "http://localhost:8080/*",
+        "http://127.0.0.1:8080/*",
+        "http://127.0.0.1:5173/*"
+      ],
+      "js": [
+        "content/bridge.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.ozon.ru/*",
+        "https://*.ozonru.cn/*",
+        "https://*.1688.com/*",
+        "https://item.taobao.com/*",
+        "https://detail.tmall.com/*",
+        "https://mobile.yangkeduo.com/*",
+        "https://*.pinduoduo.com/*",
+        "https://item.jd.com/*",
+        "https://aliexpress.ru/*",
+        "https://*.amazon.com/*",
+        "https://*.wildberries.ru/*",
+        "https://*.ozon.kz/*",
+        "https://*.ozon.by/*",
+        "https://*.aliexpress.com/*"
+      ],
+      "js": [
+        "content/parser.js",
+        "content/ozon-data.js",
+        "content/enrichment.js",
+        "content/detail.js",
+        "content/refine.js",
+        "content/collector.js",
+        "content/automation.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://seller.ozon.ru/*",
+        "https://seller.ozonru.cn/*",
+        "https://seller.lotmi.cn/*"
+      ],
+      "js": [
+        "content/eye-report.js",
+        "content/eye-capture.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://seller.ozon.ru/*",
+        "https://seller.ozonru.cn/*",
+        "https://seller.lotmi.cn/*"
+      ],
+      "js": [
+        "content/parser.js",
+        "content/ozon-data.js",
+        "content/seller-data.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "optional_permissions": [
+    "cookies"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "options_page": "options.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  }
+}

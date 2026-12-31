@@ -1,0 +1,60 @@
+<script setup lang="ts">
+import {computed,onMounted,reactive,ref} from 'vue';
+import {api,money} from '../api';
+import EyeHistory from '../components/EyeHistory.vue';
+import {pluginState,pluginRequest,connectPlugin} from '../plugin';
+const rows=ref<any[]>([]),total=ref(0),page=ref(1),size=ref(20),busy=ref(false),error=ref(''),meta=ref<any>({}),summary=ref<any>({}),counts=ref<any>({});
+const snapshotID=ref('');
+const sortField=ref('ordered_amount'),sortOrder=ref('desc'),showFilters=ref(true);
+const filters=reactive<Record<string,string>>({});
+const sources=ref<any[]>([]),company=ref(''),sourceOpen=ref(false),syncing=ref(false),progress=ref('');
+let generation=0;
+const funnel:Record<string,string>={search_position:'搜索与目录位置',search_views:'搜索与目录展示',card_views:'商品卡访问量',card_cart_rate:'卡片加购率',canceled_qty:'已取消商品',returned_qty:'已退货商品'};
+const missingFunnel=computed(()=>Object.entries(funnel).filter(([key])=>!meta.value.coverage?.[key]).map(([,title])=>title));
+const metrics=[['ordered_amount','已订购金额','RUB'],['ordered_amount_min','最低价金额','RUB'],['gmv_share','订单总额份额','%'],['total_views','总展示次数','次'],['view_ctr','展示点击率','%'],['search_position','搜索与目录位置','名'],['search_views','搜索与目录展示','次'],['card_views','卡片访问量','次'],['canceled_qty','已取消商品','件'],['returned_qty','已退货商品','件'],['card_cart_rate','卡片加购率','%'],['cart_count','加购数','件'],['search_cart_rate','搜索加购率','%'],['conversion_rate','下单转化率','%']];
+const metricKinds:Record<string,string>={ordered_amount:'money',ordered_amount_min:'money',gmv_share:'pct',total_views:'count',view_ctr:'pct',search_position:'number',canceled_qty:'count',returned_qty:'count',search_views:'count',search_cart_rate:'pct',search_cart_count:'count',search_card_rate:'pct',card_views:'count',card_cart_rate:'pct',cart_count:'count',ordered_qty:'count',conversion_rate:'pct',rating:'number'};
+const titles:Record<string,string>={ordered_amount:'已订购金额（按售价）',ordered_amount_min:'已订购金额（按最低价）',gmv_share:'订单总额份额',total_views:'总展示次数',view_ctr:'展示→点击',...funnel,search_cart_rate:'搜索→加购',search_cart_count:'搜索加购数',search_card_rate:'搜索→卡片',cart_count:'加购数',ordered_qty:'已订购件数',conversion_rate:'下单转化率',rating:'评分'};
+const sortable=['ordered_amount','ordered_amount_min','gmv_share',...Object.keys(funnel),'total_views','view_ctr','search_cart_rate','search_cart_count','search_card_rate','cart_count','ordered_qty','conversion_rate','rating'];
+const columns=computed(()=>[
+  {title:'商品信息',key:'product',width:260,fixed:'left'},
+  {title:'ABC',key:'abc',width:72},
+  ...sortable.map(key=>({title:titles[key],key,dataIndex:key,width:key.startsWith('ordered')||key==='gmv_share'?150:120,sorter:true,sortOrder:sortField.value===key?(sortOrder.value==='asc'?'ascend':'descend'):null})),
+  {title:'建议',key:'suggestion',width:220},
+]);
+function display(value:any,key:string){if(value==null||value==='')return '未提供';const kind=metricKinds[key]||'number';if(kind==='money')return money(value,meta.value.currency||'RUB');if(kind==='pct')return Number(value).toFixed(2)+'%';return Number(value).toLocaleString('zh-CN',{maximumFractionDigits:2});}
+async function load(){const n=++generation;busy.value=true;error.value='';try{const data=await api('/api.ozon_eye/lists',{...filters,snapshot_id:snapshotID.value,page:page.value,page_size:size.value,sort_field:sortField.value,sort_order:sortOrder.value});if(n!==generation)return;rows.value=data.list||[];total.value=data.total||0;meta.value=data;snapshotID.value=data.snapshot_id||'';summary.value=data.summary||{};counts.value=data.abc_counts||{};}catch(e:any){if(n===generation)error.value=e.message;}finally{if(n===generation)busy.value=false;}}
+function query(){page.value=1;load();}
+function reset(){Object.keys(filters).forEach(k=>delete filters[k]);sortField.value='ordered_amount';sortOrder.value='desc';query();}
+function change(p:any,_f:any,s:any){page.value=p.current;size.value=p.pageSize;if(s?.order){sortField.value=s.field;sortOrder.value=s.order==='ascend'?'asc':'desc';}load();}
+function abcColor(abc:string){return abc==='A'?'green':abc==='B'?'gold':abc==='C'?'red':'default';}
+async function openSync(){error.value='';progress.value='';try{if(!pluginState.value.installed||pluginState.value.version.localeCompare('1.9.1',undefined,{numeric:true})<0)throw Error('同步商品分析需要插件 1.9.1，请在浏览器插件页面更新并刷新本页');if(!pluginState.value.sessionSent)await connectPlugin();const data=await pluginRequest('CATEGORY_SOURCES');sources.value=data.sources||[];if(!sources.value.length)throw Error(data.errors?.[0]||'请在同一浏览器打开并登录 Ozon / Lotmi 卖家后台');company.value=sources.value.find(s=>s.company===meta.value.company)?.key||(sources.value.length===1?sources.value[0].key:'');sourceOpen.value=true;}catch(e:any){error.value=e.message;}}
+async function sync(){if(!company.value||syncing.value)return;syncing.value=true;error.value='';progress.value='正在读取商品分析…';try{const data=await pluginRequest('EYE_SYNC',{company:company.value});if(!data?.items?.length)throw Error('未读取到商品分析数据');progress.value='读取到 '+(data.items.length)+' 件商品，正在保存…';const result=await api('/api.ozon_eye/import',{scope:data.scope,company:data.company,period:data.period,date_from:data.date_from,date_to:data.date_to,source:data.source+(data.source_url?' '+data.source_url:''),currency:data.currency,complete:data.complete,sample_keys:data.sample_keys,items:data.items},'POST');progress.value='已保存 '+result.count+' 件商品';sourceOpen.value=false;snapshotID.value='';page.value=1;Object.keys(filters).forEach(key=>delete filters[key]);}catch(e:any){error.value=e.message;progress.value='同步中断，已保存的快照仍可查看';}finally{syncing.value=false;const e=error.value;await load();if(e)error.value=e;}}
+onMounted(load);
+</script>
+<template>
+ <div class="page-heading"><div><h1>商品透视</h1><p>卖家后台「我的分析 → 我的商品销售」的销售与漏斗指标，同步到 ERP 后可按商品筛选、排序并留档</p></div><a-space><router-link to="/settings/plugin">浏览器插件</router-link><a-button type="primary" :loading="syncing" @click="openSync">同步商品分析</a-button><a-button @click="load" :loading="busy">刷新</a-button></a-space></div>
+ <a-alert v-if="error" type="error" show-icon :message="error" class="eye-alert"/>
+ <a-alert type="info" show-icon class="eye-alert" message="数据来源是同浏览器已登录的 Ozon / Lotmi 卖家后台：插件只读取页面已加载的分析响应并回传商品指标，不上传登录 Cookie。平台未返回的指标显示“未提供”；本系统计算的ABC、已记录范围份额和运营建议会单独标记。"/>
+ <EyeHistory :filters="filters" :data="meta" @select="(id:string)=>{snapshotID=id;page=1;load()}"/>
+ <a-alert v-if="total && missingFunnel.length" class="eye-alert" type="warning" show-icon :message="'当前结果未提供：'+missingFunnel.join('、')" description="皇冠指标取决于卖家账号权限。插件会同步当前账号已获准返回的数据；未提供不代表数值为 0，自定义日期受平台权限限制。"/>
+ <section class="panel eye-summary"><div><span>已订购金额</span><strong>{{summary.ordered_amount==null?'—':money(summary.ordered_amount,meta.currency||'RUB')}}</strong></div><div><span>已订购件数</span><strong>{{summary.ordered_qty==null?'—':Number(summary.ordered_qty).toLocaleString('zh-CN')}}</strong></div><div><span>加购数</span><strong>{{summary.cart_count==null?'—':Number(summary.cart_count).toLocaleString('zh-CN')}}</strong></div><div><span>平均卡片加购率</span><strong>{{summary.card_cart_rate==null?'—':Number(summary.card_cart_rate).toFixed(2)+'%'}}</strong></div><div><span>ABC 分布</span><strong>A {{counts.A||0}} · B {{counts.B||0}} · C {{counts.C||0}}</strong></div><p>{{meta.synced_at?'更新时间：'+new Date(meta.synced_at).toLocaleString():'尚未同步'}}<span v-if="meta.company"> · 公司 {{meta.company}}</span><span v-if="meta.period"> · 周期 {{meta.period==='platform'?'平台当前周期（未提供起止日期）':meta.period}}</span><span v-if="meta.date_from"> · {{meta.date_from}} 至 {{meta.date_to||meta.date_from}}</span><span v-if="meta.loaded"> · 已存 {{meta.loaded}} 件</span></p></section>
+ <section class="panel eye-panel">
+  <div class="eye-filter-head"><strong>筛选条件</strong><a-button type="link" size="small" @click="showFilters=!showFilters">{{showFilters?'收起':'展开'}}筛选</a-button></div>
+  <div v-if="showFilters" class="eye-filters"><label>商品名称<a-input v-model:value="filters.keyword" placeholder="商品名称" aria-label="商品名称" allow-clear/></label><label>SKU<a-input v-model:value="filters.sku" placeholder="SKU" aria-label="商品SKU" allow-clear/></label><label>ABC<a-select v-model:value="filters.abc" allow-clear placeholder="全部" aria-label="ABC分类" style="width:110px" :options="['A','B','C'].map(v=>({value:v,label:v}))"/></label><label v-for="[key,title,unit] in metrics" :key="key">{{title}}<a-input v-model:value="filters[key+'_min']" :aria-label="title+'最小值'" placeholder="最小" inputmode="decimal" class="eye-bound"/>～<a-input v-model:value="filters[key+'_max']" :aria-label="title+'最大值'" placeholder="最大" inputmode="decimal" class="eye-bound"/><small>{{unit}}</small></label></div>
+  <a-space class="eye-query"><a-button type="primary" @click="query">查询</a-button><a-button @click="reset">重置</a-button></a-space>
+  <a-table :columns="columns" :data-source="rows" row-key="sku" :loading="busy" :scroll="{x:2970}" :pagination="{current:page,pageSize:size,total,showSizeChanger:true,pageSizeOptions:['20','50','100'],showTotal:(n:number)=>'共 '+n+' 件'}" @change="change">
+   <template #emptyText><a-empty :description="meta.loaded?'当前筛选条件没有商品':'尚未同步商品分析，点击右上角“同步商品分析”读取卖家后台数据'"/></template>
+   <template #bodyCell="{column,record}">
+    <div v-if="column.key==='product'" class="eye-product"><img v-if="record.image" :src="record.image" alt="商品主图" referrerpolicy="no-referrer"/><div><a :href="'https://www.ozon.ru/product/'+record.sku+'/'" target="_blank" rel="noopener noreferrer">{{record.title}}</a><small>SKU：{{record.sku}}<span v-if="record.offer_id"> · 货号：{{record.offer_id}}</span></small><small v-if="record.category1">类目：{{record.category1}}</small></div></div>
+    <a-tag v-else-if="column.key==='abc'" :color="abcColor(record.abc)">{{record.abc||'未提供'}}{{record.derived_fields?.includes('abc')?'（本系统）':''}}</a-tag>
+    <span v-else-if="column.key==='suggestion'" class="eye-suggestion">{{record.suggestion||'未提供'}}</span>
+    <span v-else>{{display(record[column.key],column.key)}}{{record.derived_fields?.includes(column.key)?"（已记录范围计算）":""}}</span>
+   </template>
+  </a-table>
+  <p class="eye-muted">统计口径以卖家后台页面为准；金额单位 {{meta.currency||'RUB'}}。ABC 与订单总额份额在平台未返回时按已同步商品的订购金额计算，曝光点击率不从访问次数推算。比率汇总为提供该指标商品的算术平均。</p>
+ </section>
+ <a-modal v-model:open="sourceOpen" title="同步商品销售分析" :closable="!syncing" :mask-closable="!syncing" :keyboard="!syncing" :footer="null"><p>在同一浏览器打开 Ozon / Lotmi「我的商品销售」，点击右下角「开启分析记录」。保持当前周期，切换排序或翻页加载商品，也可保持记录开启后刷新页面。插件 1.9.24 会读取已加载的商品表，显示已记录件数和漏斗覆盖情况，再回到这里同步。</p><a-alert v-if="error" type="error" show-icon :message="error" class="eye-alert"/><a-select v-model:value="company" :disabled="syncing" :options="sources.map(s=>({value:s.key,label:'公司 '+s.company+' · '+s.origin}))" placeholder="选择卖家公司" aria-label="商品分析公司" style="width:100%"/><p>{{progress}}</p><a-space><a-button type="primary" :loading="syncing" :disabled="!company" @click="sync">开始同步</a-button><a-button :disabled="syncing" @click="sourceOpen=false">关闭</a-button></a-space></a-modal>
+</template>
+<style scoped>
+.eye-alert{margin-bottom:12px}.eye-summary{display:flex;flex-wrap:wrap;gap:28px;padding:16px;margin-bottom:16px;align-items:flex-start}.eye-summary>div{display:flex;flex-direction:column;gap:6px}.eye-summary span{font-size:12px;color:var(--ui-secondary)}.eye-summary strong{font-size:18px}.eye-summary p{flex-basis:100%;margin:0;font-size:12px;color:var(--ui-secondary)}.eye-panel{padding:16px;margin-bottom:16px}.eye-filter-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.eye-filters{display:flex;gap:14px 22px;flex-wrap:wrap}.eye-filters label{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ui-secondary)}.eye-filters label>.ant-input:not(.eye-bound){width:160px}.eye-bound{width:82px}.eye-query{display:flex;justify-content:flex-end;margin:14px 0}.eye-product{display:flex;gap:12px;align-items:center;font-size:12px}.eye-product img{width:44px;height:60px;object-fit:contain}.eye-product small{display:block;color:var(--ui-secondary);margin-top:3px}.eye-suggestion{font-size:12px;color:#5b6b82}.eye-muted{font-size:12px;color:var(--ui-secondary);margin:10px 0 0}.eye-panel :deep(.ant-table){font-size:12px}
+</style>

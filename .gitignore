@@ -1,0 +1,50 @@
+# Local tools, dependencies and caches
+.tools/
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.cache/
+
+# Runtime configuration, credentials and business data
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+/backend/data/
+
+# Build outputs and local reports
+/backend/bin/
+/backend/backend/
+/backend/internal/httpapi/webdist/
+/backend/internal/admin/webdist/
+/frontend/public/downloads/ozon-erp-extension-*.zip
+/frontend/qa/
+/extension/dist/
+coverage.out
+*.log
+*.test
+*.exe
+*.tsbuildinfo
+
+# Deployment staging, generated documents and third-party research copies
+/HJdeploy*/
+/HJdeploy*.tar.gz
+/output/
+/research/
+
+# Editor and operating-system files
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

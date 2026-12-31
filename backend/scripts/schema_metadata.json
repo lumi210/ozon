@@ -1,0 +1,3302 @@
+{
+  "user": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "mobile": {
+      "type": "string",
+      "hidden": false
+    },
+    "email": {
+      "type": "string",
+      "hidden": false
+    },
+    "password_hash": {
+      "type": "string",
+      "hidden": true
+    },
+    "nickname": {
+      "type": "string",
+      "hidden": false
+    },
+    "avatar": {
+      "type": "string",
+      "hidden": false
+    },
+    "invite_code": {
+      "type": "string",
+      "hidden": false
+    },
+    "referrer_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "vip_level": {
+      "type": "int64",
+      "hidden": false
+    },
+    "vip_expire_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "bean": {
+      "type": "int64",
+      "hidden": false
+    },
+    "daily_listing_quota": {
+      "type": "int64",
+      "hidden": false
+    },
+    "status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "last_login_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "deleted_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "user_device": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "device_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "device_name": {
+      "type": "string",
+      "hidden": false
+    },
+    "ip": {
+      "type": "string",
+      "hidden": false
+    },
+    "ua": {
+      "type": "string",
+      "hidden": false
+    },
+    "last_active_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "user_session": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "session_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "act_as_user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "device_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "ip": {
+      "type": "string",
+      "hidden": false
+    },
+    "refresh_token_hash": {
+      "type": "string",
+      "hidden": true
+    },
+    "refresh_expire_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "revoked_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "used_refresh_hashes": {
+      "type": "JSON",
+      "hidden": true
+    }
+  },
+  "delegation": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "owner_user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "member_user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "role": {
+      "type": "int64",
+      "hidden": false
+    },
+    "status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "sms_code": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "scene": {
+      "type": "string",
+      "hidden": false
+    },
+    "target": {
+      "type": "string",
+      "hidden": false
+    },
+    "code_hash": {
+      "type": "string",
+      "hidden": false
+    },
+    "ip": {
+      "type": "string",
+      "hidden": false
+    },
+    "expire_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "used_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "shop": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "name": {
+      "type": "string",
+      "hidden": false
+    },
+    "platform": {
+      "type": "string",
+      "hidden": false
+    },
+    "api_client_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "api_key_enc": {
+      "type": "[]byte",
+      "hidden": true
+    },
+    "api_key_safe": {
+      "type": "string",
+      "hidden": false
+    },
+    "api_status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "api_expires_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "cookie_enc": {
+      "type": "[]byte",
+      "hidden": true
+    },
+    "cookie_status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "notify_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "notify_enabled": {
+      "type": "int64",
+      "hidden": false
+    },
+    "currency": {
+      "type": "string",
+      "hidden": false
+    },
+    "balance": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "product_limit": {
+      "type": "int64",
+      "hidden": false
+    },
+    "is_default": {
+      "type": "int64",
+      "hidden": false
+    },
+    "group_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "watermark_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "cloud_wh_enabled": {
+      "type": "int64",
+      "hidden": false
+    },
+    "remark": {
+      "type": "string",
+      "hidden": false
+    },
+    "block_type": {
+      "type": "string",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "deleted_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "cred_key_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "ad_client_id_enc": {
+      "type": "[]byte",
+      "hidden": true
+    },
+    "ad_client_secret_enc": {
+      "type": "[]byte",
+      "hidden": true
+    },
+    "cloud_profile_json": {
+      "type": "JSON",
+      "hidden": false
+    }
+  },
+  "shop_group": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "name": {
+      "type": "string",
+      "hidden": false
+    },
+    "default_stock": {
+      "type": "int64",
+      "hidden": false
+    },
+    "is_default": {
+      "type": "int64",
+      "hidden": false
+    },
+    "auto_stock_enabled": {
+      "type": "int64",
+      "hidden": false
+    },
+    "remark": {
+      "type": "string",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "shop_group_member": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "group_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    }
+  },
+  "shop_warehouse": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "warehouse_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "name": {
+      "type": "string",
+      "hidden": false
+    },
+    "warehouse_type": {
+      "type": "string",
+      "hidden": false
+    },
+    "is_default": {
+      "type": "int64",
+      "hidden": false
+    },
+    "synced_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "shop_check_log": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "check_type": {
+      "type": "string",
+      "hidden": false
+    },
+    "ok": {
+      "type": "int64",
+      "hidden": false
+    },
+    "message": {
+      "type": "string",
+      "hidden": false
+    },
+    "raw_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "product": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "ozon_product_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "offer_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "name": {
+      "type": "string",
+      "hidden": false
+    },
+    "primary_image": {
+      "type": "string",
+      "hidden": false
+    },
+    "category_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "category_name": {
+      "type": "string",
+      "hidden": false
+    },
+    "status": {
+      "type": "string",
+      "hidden": false
+    },
+    "archived": {
+      "type": "int64",
+      "hidden": false
+    },
+    "archive_reason": {
+      "type": "string",
+      "hidden": false
+    },
+    "price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "old_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "min_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "promo_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "stock": {
+      "type": "int64",
+      "hidden": false
+    },
+    "weight_g": {
+      "type": "int64",
+      "hidden": false
+    },
+    "depth_mm": {
+      "type": "int64",
+      "hidden": false
+    },
+    "width_mm": {
+      "type": "int64",
+      "hidden": false
+    },
+    "height_mm": {
+      "type": "int64",
+      "hidden": false
+    },
+    "currency": {
+      "type": "string",
+      "hidden": false
+    },
+    "commission_rate": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "sku_count": {
+      "type": "int64",
+      "hidden": false
+    },
+    "attributes_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "images_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "source_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "source_url": {
+      "type": "string",
+      "hidden": false
+    },
+    "source_express": {
+      "type": "string",
+      "hidden": false
+    },
+    "source_express_no": {
+      "type": "string",
+      "hidden": false
+    },
+    "source_remark": {
+      "type": "string",
+      "hidden": false
+    },
+    "has_error": {
+      "type": "int64",
+      "hidden": false
+    },
+    "error_msg": {
+      "type": "string",
+      "hidden": false
+    },
+    "visibility": {
+      "type": "string",
+      "hidden": false
+    },
+    "ozon_created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "synced_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "deleted_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "product_sku": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "product_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "ozon_sku": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "offer_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "barcode": {
+      "type": "string",
+      "hidden": false
+    },
+    "price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "old_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "stock": {
+      "type": "int64",
+      "hidden": false
+    },
+    "weight_g": {
+      "type": "int64",
+      "hidden": false
+    },
+    "images_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "attributes_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "collect_item": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "platform": {
+      "type": "string",
+      "hidden": false
+    },
+    "item_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "title": {
+      "type": "string",
+      "hidden": false
+    },
+    "cover_image": {
+      "type": "string",
+      "hidden": false
+    },
+    "price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "sku_count": {
+      "type": "int64",
+      "hidden": false
+    },
+    "detail_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "remark": {
+      "type": "string",
+      "hidden": false
+    },
+    "is_imported": {
+      "type": "int64",
+      "hidden": false
+    },
+    "draft_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "collect_draft": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "collect_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_ids": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "payload_json": {
+      "type": "JSON",
+      "hidden": true
+    },
+    "status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "favorite_item": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "platform": {
+      "type": "string",
+      "hidden": false
+    },
+    "item_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "title": {
+      "type": "string",
+      "hidden": false
+    },
+    "image": {
+      "type": "string",
+      "hidden": false
+    },
+    "price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "payload_json": {
+      "type": "JSON",
+      "hidden": true
+    },
+    "is_imported": {
+      "type": "int64",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "import_log": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "batch_no": {
+      "type": "string",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "title": {
+      "type": "string",
+      "hidden": false
+    },
+    "primary_image": {
+      "type": "string",
+      "hidden": false
+    },
+    "offer_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "sku_count": {
+      "type": "int64",
+      "hidden": false
+    },
+    "source_sku": {
+      "type": "string",
+      "hidden": false
+    },
+    "price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "old_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "import_type": {
+      "type": "string",
+      "hidden": false
+    },
+    "import_status": {
+      "type": "string",
+      "hidden": false
+    },
+    "progress": {
+      "type": "int64",
+      "hidden": false
+    },
+    "fail_reason": {
+      "type": "string",
+      "hidden": false
+    },
+    "ozon_task_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "task_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "import_log_item": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "import_log_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "sku": {
+      "type": "string",
+      "hidden": false
+    },
+    "offer_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "message": {
+      "type": "string",
+      "hidden": false
+    },
+    "raw_json": {
+      "type": "JSON",
+      "hidden": false
+    }
+  },
+  "patrol_item": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "product_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "sku": {
+      "type": "string",
+      "hidden": false
+    },
+    "name": {
+      "type": "string",
+      "hidden": false
+    },
+    "image": {
+      "type": "string",
+      "hidden": false
+    },
+    "price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "follow_low_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "follow_high_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "follow_count": {
+      "type": "int64",
+      "hidden": false
+    },
+    "kick_count": {
+      "type": "int64",
+      "hidden": false
+    },
+    "last_patrol_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "patrol_task": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "task_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "mode": {
+      "type": "string",
+      "hidden": false
+    },
+    "kick_mode": {
+      "type": "string",
+      "hidden": false
+    },
+    "total": {
+      "type": "int64",
+      "hidden": false
+    },
+    "done": {
+      "type": "int64",
+      "hidden": false
+    },
+    "status": {
+      "type": "string",
+      "hidden": false
+    },
+    "result_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "finished_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "order": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "posting_number": {
+      "type": "string",
+      "hidden": false
+    },
+    "order_number": {
+      "type": "string",
+      "hidden": false
+    },
+    "order_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "mode": {
+      "type": "string",
+      "hidden": false
+    },
+    "status": {
+      "type": "string",
+      "hidden": false
+    },
+    "substatus": {
+      "type": "string",
+      "hidden": false
+    },
+    "cancel_reason_id": {
+      "type": "int64",
+      "hidden": false
+    },
+    "cancel_reason": {
+      "type": "string",
+      "hidden": false
+    },
+    "cancel_by": {
+      "type": "string",
+      "hidden": false
+    },
+    "customer_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "customer_name": {
+      "type": "string",
+      "hidden": false
+    },
+    "customer_phone": {
+      "type": "string",
+      "hidden": true
+    },
+    "customer_address": {
+      "type": "JSON",
+      "hidden": true
+    },
+    "warehouse_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "warehouse_name": {
+      "type": "string",
+      "hidden": false
+    },
+    "delivery_method_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "delivery_method_name": {
+      "type": "string",
+      "hidden": false
+    },
+    "tracking_number": {
+      "type": "string",
+      "hidden": false
+    },
+    "color_tag": {
+      "type": "string",
+      "hidden": false
+    },
+    "is_arbitration": {
+      "type": "int64",
+      "hidden": false
+    },
+    "is_quality_check": {
+      "type": "int64",
+      "hidden": false
+    },
+    "amount": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "currency": {
+      "type": "string",
+      "hidden": false
+    },
+    "commission": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "logistics_fee": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "other_fee": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "profit": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "source_cost": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "remark": {
+      "type": "string",
+      "hidden": false
+    },
+    "in_process_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "ship_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "delivered_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "canceled_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "synced_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "parent_posting": {
+      "type": "string",
+      "hidden": false
+    },
+    "fx_pair": {
+      "type": "string",
+      "hidden": false
+    },
+    "fx_rate": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "fx_date": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "order_item": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "order_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "ozon_sku": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "offer_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "name": {
+      "type": "string",
+      "hidden": false
+    },
+    "image": {
+      "type": "string",
+      "hidden": false
+    },
+    "quantity": {
+      "type": "int64",
+      "hidden": false
+    },
+    "price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "currency": {
+      "type": "string",
+      "hidden": false
+    },
+    "commission": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "source_url": {
+      "type": "string",
+      "hidden": false
+    },
+    "source_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "source_express_no": {
+      "type": "string",
+      "hidden": false
+    },
+    "source_remark": {
+      "type": "string",
+      "hidden": false
+    }
+  },
+  "order_color_tag": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "name": {
+      "type": "string",
+      "hidden": false
+    },
+    "color": {
+      "type": "string",
+      "hidden": false
+    },
+    "sort": {
+      "type": "int64",
+      "hidden": false
+    }
+  },
+  "customer_mark": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "customer_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "customer_name": {
+      "type": "string",
+      "hidden": false
+    },
+    "reasons": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "remark": {
+      "type": "string",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "order_message_template": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "code": {
+      "type": "string",
+      "hidden": false
+    },
+    "msg_type": {
+      "type": "string",
+      "hidden": false
+    },
+    "content_ru": {
+      "type": "string",
+      "hidden": false
+    },
+    "content_zh": {
+      "type": "string",
+      "hidden": false
+    },
+    "shop_ids": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "auto_send": {
+      "type": "int64",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "order_message_record": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "posting_number": {
+      "type": "string",
+      "hidden": false
+    },
+    "template_code": {
+      "type": "string",
+      "hidden": false
+    },
+    "content_ru": {
+      "type": "string",
+      "hidden": false
+    },
+    "status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "send_type": {
+      "type": "string",
+      "hidden": false
+    },
+    "fail_reason": {
+      "type": "string",
+      "hidden": false
+    },
+    "sent_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "refund": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "return_number": {
+      "type": "string",
+      "hidden": false
+    },
+    "posting_number": {
+      "type": "string",
+      "hidden": false
+    },
+    "state": {
+      "type": "string",
+      "hidden": false
+    },
+    "reason": {
+      "type": "string",
+      "hidden": false
+    },
+    "customer_name": {
+      "type": "string",
+      "hidden": false
+    },
+    "comment": {
+      "type": "string",
+      "hidden": false
+    },
+    "images_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "amount": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "refund_ratio": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "action": {
+      "type": "int64",
+      "hidden": false
+    },
+    "action_remark": {
+      "type": "string",
+      "hidden": false
+    },
+    "acted_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "ozon_return_id": {
+      "type": "uint64",
+      "hidden": false
+    }
+  },
+  "ogl_carriage": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "carriage_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "warehouse_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "warehouse_name": {
+      "type": "string",
+      "hidden": false
+    },
+    "status": {
+      "type": "string",
+      "hidden": false
+    },
+    "print_status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "containers_count": {
+      "type": "int64",
+      "hidden": false
+    },
+    "postings_count": {
+      "type": "int64",
+      "hidden": false
+    },
+    "departure_date": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "delivery_method_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "vehicle_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "pass_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "docs_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "forecast": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "posting_number": {
+      "type": "string",
+      "hidden": false
+    },
+    "forecast_no": {
+      "type": "string",
+      "hidden": false
+    },
+    "fulfillment": {
+      "type": "string",
+      "hidden": false
+    },
+    "target_warehouse": {
+      "type": "string",
+      "hidden": false
+    },
+    "express_no": {
+      "type": "string",
+      "hidden": false
+    },
+    "items_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "status": {
+      "type": "string",
+      "hidden": false
+    },
+    "remark": {
+      "type": "string",
+      "hidden": false
+    },
+    "fail_reason": {
+      "type": "string",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "promotion_action": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "action_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "title": {
+      "type": "string",
+      "hidden": false
+    },
+    "action_type": {
+      "type": "string",
+      "hidden": false
+    },
+    "discount_type": {
+      "type": "string",
+      "hidden": false
+    },
+    "status": {
+      "type": "string",
+      "hidden": false
+    },
+    "date_start": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "date_end": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "participating_count": {
+      "type": "int64",
+      "hidden": false
+    },
+    "potential_count": {
+      "type": "int64",
+      "hidden": false
+    },
+    "raw_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "synced_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    }
+  },
+  "promotion_action_product": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "action_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "product_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "offer_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "action_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "add_mode": {
+      "type": "string",
+      "hidden": false
+    },
+    "state": {
+      "type": "int64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    }
+  },
+  "promotion_auto_add": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "enabled": {
+      "type": "int64",
+      "hidden": false
+    },
+    "discount_max": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "price_min": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "price_max": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "rating_min": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "category_ids": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "auto_delete_config": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "enabled": {
+      "type": "int64",
+      "hidden": false
+    }
+  },
+  "ad_campaign": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "campaign_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "title": {
+      "type": "string",
+      "hidden": false
+    },
+    "state": {
+      "type": "string",
+      "hidden": false
+    },
+    "placement": {
+      "type": "string",
+      "hidden": false
+    },
+    "strategy": {
+      "type": "string",
+      "hidden": false
+    },
+    "weekly_budget": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "budget_period": {
+      "type": "string",
+      "hidden": false
+    },
+    "from_date": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "raw_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "synced_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "ad_campaign_product": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "campaign_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "ozon_sku": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "offer_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "name": {
+      "type": "string",
+      "hidden": false
+    },
+    "image": {
+      "type": "string",
+      "hidden": false
+    },
+    "price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "bid": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "competitive_bid": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "enabled": {
+      "type": "int64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    }
+  },
+  "ad_cpo_product": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "ozon_sku": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "offer_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "enabled": {
+      "type": "int64",
+      "hidden": false
+    },
+    "bid": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    }
+  },
+  "ad_strategy": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "title": {
+      "type": "string",
+      "hidden": false
+    },
+    "enabled": {
+      "type": "int64",
+      "hidden": false
+    },
+    "slots": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "ad_strategy_campaign": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "strategy_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "campaign_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "base_bid_json": {
+      "type": "JSON",
+      "hidden": false
+    }
+  },
+  "ad_strategy_log": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "strategy_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "campaign_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "slot_index": {
+      "type": "int64",
+      "hidden": false
+    },
+    "action": {
+      "type": "string",
+      "hidden": false
+    },
+    "before_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "after_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "ok": {
+      "type": "int64",
+      "hidden": false
+    },
+    "message": {
+      "type": "string",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "ad_stat_daily": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "campaign_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "ozon_sku": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "stat_date": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "impressions": {
+      "type": "int64",
+      "hidden": false
+    },
+    "clicks": {
+      "type": "int64",
+      "hidden": false
+    },
+    "spend": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "orders": {
+      "type": "int64",
+      "hidden": false
+    },
+    "orders_amount": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "add_to_cart": {
+      "type": "int64",
+      "hidden": false
+    },
+    "ctr": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "cpc": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    }
+  },
+  "sel_product": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "ozon_sku": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "product_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "title": {
+      "type": "string",
+      "hidden": false
+    },
+    "image": {
+      "type": "string",
+      "hidden": false
+    },
+    "category_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "category_name": {
+      "type": "string",
+      "hidden": false
+    },
+    "brand": {
+      "type": "string",
+      "hidden": false
+    },
+    "price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "sold_count": {
+      "type": "int64",
+      "hidden": false
+    },
+    "sold_sum": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "sales_dynamics": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "qty_view_pdp": {
+      "type": "int64",
+      "hidden": false
+    },
+    "avg_orders_on_acc_days": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "avg_gmv_on_acc_days": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "click_rate": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "conv_to_cart_pdp": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "conv_to_cart_search": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "conv_view_to_order": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "sales_schema": {
+      "type": "string",
+      "hidden": false
+    },
+    "avg_delivery_days": {
+      "type": "int64",
+      "hidden": false
+    },
+    "volume": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "weight_g": {
+      "type": "int64",
+      "hidden": false
+    },
+    "accessibility": {
+      "type": "string",
+      "hidden": false
+    },
+    "blocked_by_seller": {
+      "type": "int64",
+      "hidden": false
+    },
+    "ozon_create_date": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "stat_date": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "sel_category": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "category_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "name": {
+      "type": "string",
+      "hidden": false
+    },
+    "parent_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "stat_date": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "sales": {
+      "type": "int64",
+      "hidden": false
+    },
+    "sales_amount": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "gmv_growth": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "avg_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "total_sellers": {
+      "type": "int64",
+      "hidden": false
+    },
+    "total_brands": {
+      "type": "int64",
+      "hidden": false
+    },
+    "brand_rate": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "fbs_rate": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "return_rate": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "leader_rate": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    }
+  },
+  "sel_keyword": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "keyword": {
+      "type": "string",
+      "hidden": false
+    },
+    "translation": {
+      "type": "string",
+      "hidden": false
+    },
+    "lang": {
+      "type": "string",
+      "hidden": false
+    },
+    "search_volume": {
+      "type": "int64",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "selection_follow": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "ozon_sku": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "product_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "source_shop": {
+      "type": "string",
+      "hidden": false
+    },
+    "sell_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "my_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "my_old_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "enabled": {
+      "type": "int64",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "ali_account": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "member_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "resource_owner": {
+      "type": "string",
+      "hidden": false
+    },
+    "access_token_enc": {
+      "type": "[]byte",
+      "hidden": true
+    },
+    "refresh_token_enc": {
+      "type": "[]byte",
+      "hidden": true
+    },
+    "refresh_expire_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "source_goods": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "offer_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "title": {
+      "type": "string",
+      "hidden": false
+    },
+    "platform": {
+      "type": "string",
+      "hidden": false
+    },
+    "source_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "seller_name": {
+      "type": "string",
+      "hidden": false
+    },
+    "url": {
+      "type": "string",
+      "hidden": false
+    },
+    "package_weight_g": {
+      "type": "int64",
+      "hidden": false
+    },
+    "remark": {
+      "type": "string",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "purchase_order": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "platform": {
+      "type": "string",
+      "hidden": false
+    },
+    "account_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "order_no": {
+      "type": "string",
+      "hidden": false
+    },
+    "seller_name": {
+      "type": "string",
+      "hidden": false
+    },
+    "status": {
+      "type": "string",
+      "hidden": false
+    },
+    "total_amount": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "pay_amount": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "logistics_no": {
+      "type": "string",
+      "hidden": false
+    },
+    "logistics_company": {
+      "type": "string",
+      "hidden": false
+    },
+    "order_time": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "synced_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "purchase_order_item": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "purchase_order_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "title": {
+      "type": "string",
+      "hidden": false
+    },
+    "image": {
+      "type": "string",
+      "hidden": false
+    },
+    "spec": {
+      "type": "string",
+      "hidden": false
+    },
+    "quantity": {
+      "type": "int64",
+      "hidden": false
+    },
+    "price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    }
+  },
+  "purchase_demand": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "posting_number": {
+      "type": "string",
+      "hidden": false
+    },
+    "order_item_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "offer_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "ozon_sku": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "title": {
+      "type": "string",
+      "hidden": false
+    },
+    "image": {
+      "type": "string",
+      "hidden": false
+    },
+    "source_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "source_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "quantity": {
+      "type": "int64",
+      "hidden": false
+    },
+    "purchased_qty": {
+      "type": "int64",
+      "hidden": false
+    },
+    "cost": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "status": {
+      "type": "string",
+      "hidden": false
+    },
+    "purchase_order_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "linked_qty": {
+      "type": "int64",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "purchase_demand_link": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "demand_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "purchase_order_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "qty": {
+      "type": "int64",
+      "hidden": false
+    },
+    "amount": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "vip_plan": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "code": {
+      "type": "string",
+      "hidden": false
+    },
+    "name": {
+      "type": "string",
+      "hidden": false
+    },
+    "days": {
+      "type": "int64",
+      "hidden": false
+    },
+    "price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "origin_price": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "join_wb": {
+      "type": "int64",
+      "hidden": false
+    },
+    "listing_quota": {
+      "type": "int64",
+      "hidden": false
+    },
+    "device_limit": {
+      "type": "int64",
+      "hidden": false
+    },
+    "privileges": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "sort": {
+      "type": "int64",
+      "hidden": false
+    },
+    "status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "level": {
+      "type": "int",
+      "hidden": false
+    }
+  },
+  "vip_code": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "code": {
+      "type": "string",
+      "hidden": false
+    },
+    "plan_code": {
+      "type": "string",
+      "hidden": false
+    },
+    "batch_no": {
+      "type": "string",
+      "hidden": false
+    },
+    "status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "used_by": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "used_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "expire_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "vip_redeem_record": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "code": {
+      "type": "string",
+      "hidden": false
+    },
+    "type": {
+      "type": "string",
+      "hidden": false
+    },
+    "plan_code": {
+      "type": "string",
+      "hidden": false
+    },
+    "days": {
+      "type": "int64",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "score_log": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "change_amount": {
+      "type": "int64",
+      "hidden": false
+    },
+    "balance": {
+      "type": "int64",
+      "hidden": false
+    },
+    "biz_type": {
+      "type": "string",
+      "hidden": false
+    },
+    "biz_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "remark": {
+      "type": "string",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "pay_order": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "pay_no": {
+      "type": "string",
+      "hidden": false
+    },
+    "channel": {
+      "type": "string",
+      "hidden": false
+    },
+    "amount": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "bean_amount": {
+      "type": "int64",
+      "hidden": false
+    },
+    "status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "third_trade_no": {
+      "type": "string",
+      "hidden": false
+    },
+    "paid_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "expire_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "ai_task": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "batch_no": {
+      "type": "string",
+      "hidden": false
+    },
+    "type": {
+      "type": "string",
+      "hidden": false
+    },
+    "status": {
+      "type": "string",
+      "hidden": false
+    },
+    "progress": {
+      "type": "int64",
+      "hidden": false
+    },
+    "input_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "output_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "fee": {
+      "type": "int64",
+      "hidden": false
+    },
+    "fail_reason": {
+      "type": "string",
+      "hidden": false
+    },
+    "task_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "media_record": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "type": {
+      "type": "string",
+      "hidden": false
+    },
+    "source": {
+      "type": "string",
+      "hidden": false
+    },
+    "url": {
+      "type": "string",
+      "hidden": false
+    },
+    "thumb": {
+      "type": "string",
+      "hidden": false
+    },
+    "meta_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "watermark_template": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "name": {
+      "type": "string",
+      "hidden": false
+    },
+    "type": {
+      "type": "string",
+      "hidden": false
+    },
+    "content": {
+      "type": "string",
+      "hidden": false
+    },
+    "image_url": {
+      "type": "string",
+      "hidden": false
+    },
+    "position": {
+      "type": "int64",
+      "hidden": false
+    },
+    "opacity": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "scale": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "font_size": {
+      "type": "int64",
+      "hidden": false
+    },
+    "color": {
+      "type": "string",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "watermark_log": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "template_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "original_url": {
+      "type": "string",
+      "hidden": false
+    },
+    "result_url": {
+      "type": "string",
+      "hidden": false
+    },
+    "file_name": {
+      "type": "string",
+      "hidden": false
+    },
+    "file_size": {
+      "type": "int64",
+      "hidden": false
+    },
+    "watermark_info": {
+      "type": "string",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "async_task": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "task_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "biz": {
+      "type": "string",
+      "hidden": false
+    },
+    "status": {
+      "type": "string",
+      "hidden": false
+    },
+    "total": {
+      "type": "int64",
+      "hidden": false
+    },
+    "success": {
+      "type": "int64",
+      "hidden": false
+    },
+    "failed": {
+      "type": "int64",
+      "hidden": false
+    },
+    "pending": {
+      "type": "int64",
+      "hidden": false
+    },
+    "progress": {
+      "type": "int64",
+      "hidden": false
+    },
+    "payload_json": {
+      "type": "JSON",
+      "hidden": true
+    },
+    "result_url": {
+      "type": "string",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "finished_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "lease_until": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "lease_owner": {
+      "type": "string",
+      "hidden": false
+    },
+    "trace_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "attempt": {
+      "type": "int",
+      "hidden": false
+    }
+  },
+  "async_task_item": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "task_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "target_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "message": {
+      "type": "string",
+      "hidden": false
+    },
+    "raw_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "attempt": {
+      "type": "int",
+      "hidden": false
+    },
+    "remote_id": {
+      "type": "string",
+      "hidden": false
+    }
+  },
+  "notification": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "type": {
+      "type": "string",
+      "hidden": false
+    },
+    "title": {
+      "type": "string",
+      "hidden": false
+    },
+    "content": {
+      "type": "string",
+      "hidden": false
+    },
+    "ref_type": {
+      "type": "string",
+      "hidden": false
+    },
+    "ref_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "is_read": {
+      "type": "int64",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "config_item": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "key": {
+      "type": "string",
+      "hidden": false
+    },
+    "value": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "remark": {
+      "type": "string",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "advertising": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "title": {
+      "type": "string",
+      "hidden": false
+    },
+    "image_url": {
+      "type": "string",
+      "hidden": false
+    },
+    "icon": {
+      "type": "string",
+      "hidden": false
+    },
+    "link": {
+      "type": "string",
+      "hidden": false
+    },
+    "platform": {
+      "type": "string",
+      "hidden": false
+    },
+    "position": {
+      "type": "string",
+      "hidden": false
+    },
+    "extra": {
+      "type": "string",
+      "hidden": false
+    },
+    "sort": {
+      "type": "int64",
+      "hidden": false
+    },
+    "status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "start_time": {
+      "type": "int64",
+      "hidden": false
+    },
+    "end_time": {
+      "type": "int64",
+      "hidden": false
+    }
+  },
+  "exchange_rate": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "pair": {
+      "type": "string",
+      "hidden": false
+    },
+    "name": {
+      "type": "string",
+      "hidden": false
+    },
+    "value": {
+      "type": "decimal.Decimal",
+      "hidden": false
+    },
+    "change": {
+      "type": "string",
+      "hidden": false
+    },
+    "updated_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "ozon_event": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "shop_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "notify_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "event_type": {
+      "type": "string",
+      "hidden": false
+    },
+    "payload_json": {
+      "type": "JSON",
+      "hidden": true
+    },
+    "processed": {
+      "type": "int64",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "payload_hash": {
+      "type": "string",
+      "hidden": false
+    }
+  },
+  "audit_log": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "act_as_user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "module": {
+      "type": "string",
+      "hidden": false
+    },
+    "action": {
+      "type": "string",
+      "hidden": false
+    },
+    "target_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "ip": {
+      "type": "string",
+      "hidden": false
+    },
+    "ua": {
+      "type": "string",
+      "hidden": false
+    },
+    "req_digest": {
+      "type": "string",
+      "hidden": false
+    },
+    "result": {
+      "type": "string",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "outbox": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "topic": {
+      "type": "string",
+      "hidden": false
+    },
+    "payload_json": {
+      "type": "JSON",
+      "hidden": true
+    },
+    "status": {
+      "type": "int64",
+      "hidden": false
+    },
+    "retry": {
+      "type": "int64",
+      "hidden": false
+    },
+    "created_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "task_id": {
+      "type": "string",
+      "hidden": false
+    },
+    "available_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "published_at": {
+      "type": "*time.Time",
+      "hidden": false
+    }
+  },
+  "idempotency": {
+    "id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "key": {
+      "type": "string",
+      "hidden": false
+    },
+    "user_id": {
+      "type": "uint64",
+      "hidden": false
+    },
+    "resp_json": {
+      "type": "JSON",
+      "hidden": false
+    },
+    "expire_at": {
+      "type": "*time.Time",
+      "hidden": false
+    },
+    "request_hash": {
+      "type": "string",
+      "hidden": false
+    },
+    "http_status": {
+      "type": "int",
+      "hidden": false
+    }
+  }
+}

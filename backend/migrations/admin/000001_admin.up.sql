@@ -1,0 +1,58 @@
+CREATE TABLE admin_user (
+  id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  username VARCHAR(64) NOT NULL,
+  password_hash VARCHAR(120) NOT NULL,
+  totp_secret BLOB NULL,
+  last_totp_step BIGINT NOT NULL DEFAULT 0,
+  permissions JSON NULL,
+  status INT NOT NULL DEFAULT 1,
+  failed_attempts INT NOT NULL DEFAULT 0,
+  locked_until DATETIME(3) NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  UNIQUE INDEX admin_username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE admin_session (
+  id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT UNSIGNED NOT NULL,
+  session_id CHAR(32) NOT NULL,
+  idle_expires_at DATETIME(3) NOT NULL,
+  expires_at DATETIME(3) NOT NULL,
+  revoked BOOLEAN NOT NULL DEFAULT FALSE,
+  ip VARCHAR(45) NOT NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  UNIQUE INDEX admin_session_id (session_id), INDEX admin_session_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE admin_audit_log (
+  id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT UNSIGNED NOT NULL,
+  action VARCHAR(120) NOT NULL,
+  target_id VARCHAR(80) NOT NULL DEFAULT '',
+  ip VARCHAR(45) NOT NULL DEFAULT '',
+  trace_id VARCHAR(64) NOT NULL DEFAULT '',
+  request_hash CHAR(64) NOT NULL DEFAULT '',
+  result VARCHAR(24) NOT NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  INDEX admin_audit_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE config_revision (
+  id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  `key` VARCHAR(80) NOT NULL,
+  version BIGINT NOT NULL,
+  value JSON NOT NULL,
+  admin_id BIGINT UNSIGNED NOT NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  INDEX config_revision_key (`key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE approval (
+  id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  requester_id BIGINT UNSIGNED NOT NULL,
+  approver_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  action VARCHAR(80) NOT NULL,
+  payload JSON NOT NULL,
+  payload_hash CHAR(64) NOT NULL,
+  status VARCHAR(24) NOT NULL,
+  reason VARCHAR(500) NOT NULL,
+  expires_at DATETIME(3) NOT NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  INDEX approval_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

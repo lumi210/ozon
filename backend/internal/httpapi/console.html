@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ozon ERP · 后端测试台</title>
+<style>
+:root{font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;color:#18263b;background:#f3f6fb;font-size:14px}*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #e0e6ee;padding:22px max(24px,calc((100vw - 1180px)/2));display:flex;align-items:center;gap:16px}header strong{font-size:21px;letter-spacing:-.5px}header span{color:#64748b}main{max-width:1180px;margin:32px auto;padding:0 24px}.intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}h1{font-size:28px;margin:0 0 10px}p{color:#64748b;line-height:1.7;margin:0}a{color:#245be8;text-decoration:none}a:hover{text-decoration:underline}.links{display:flex;gap:20px;white-space:nowrap}.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px}.card{background:#fff;border:1px solid #e0e6ee;border-radius:14px;padding:24px;box-shadow:0 3px 12px #18263b04}.card+.card{margin-top:20px}h2{font-size:17px;margin:0 0 18px}label{display:block;font-weight:600;margin:16px 0 7px}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:7px;padding:10px 12px;background:#fff;color:#18263b}textarea,pre{font-family:Consolas,monospace;font-size:13px;line-height:1.65}textarea{height:155px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #bed0ff;border-color:#4879ee}button{border:0;border-radius:7px;background:#245be8;color:#fff;padding:11px 18px;cursor:pointer;font-weight:600}button:disabled{opacity:.5;cursor:wait}.secondary{background:#edf2fa;color:#334155}.full{width:100%;margin-top:20px}.row{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}.pill{font-size:12px;background:#edf2fa;color:#475569;padding:6px 10px;border-radius:20px}.ok{background:#e4f6ed;color:#167349}.error{color:#b42318}.small{font-size:12px;margin-top:12px;overflow-wrap:anywhere}.note{background:#f7f9fc;border-radius:8px;padding:12px 14px;margin:16px 0;font-size:13px}.output{background:#101b2c;color:#dce7f7;padding:18px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto;min-height:180px;margin-bottom:0}#endpoint-info{min-height:20px}.muted{color:#64748b}footer{margin:24px 0;color:#64748b;font-size:12px}@media(max-width:800px){.grid{grid-template-columns:1fr}.intro{display:block}.links{margin-top:18px}header{padding:20px 24px}header span{display:none}}
+</style>
+</head>
+<body>
+<header><strong>Ozon ERP</strong><span>/ 后端测试台</span><span id="health" class="pill" style="margin-left:auto" role="status">正在检查服务…</span></header>
+<main>
+<div class="intro"><div><h1>开始测试后端</h1><p>登录测试账号，选择接口并查看真实返回结果。</p></div><nav class="links"><a href="/openapi.json" target="_blank" rel="noopener">OpenAPI 定义 ↗</a><a href="/readyz" target="_blank" rel="noopener">就绪检查 ↗</a></nav></div>
+<div class="grid">
+<aside>
+<section class="card"><h2>账号登录</h2><form id="login-form"><label for="account">手机号</label><input id="account" autocomplete="username" value="13800138000" required><label for="password">密码</label><input id="password" type="password" autocomplete="current-password" required placeholder="输入测试账号密码"><button id="login" class="full" type="submit">登录</button></form><p id="login-status" class="small" role="status">尚未登录</p><button id="logout" class="secondary full" type="button" hidden>退出登录</button></section>
+<section class="card"><h2>测试说明</h2><p>这是本地接口测试入口。会员、余额和店铺信息均读取实际数据。</p><p class="small">写入接口会修改本地数据。连接外部平台后，相关操作可能同步到平台。</p><p id="counts" class="small">正在加载接口…</p></section>
+</aside>
+<section class="card"><h2>接口请求</h2><label for="search">搜索接口</label><input id="search" type="search" placeholder="输入名称或路径，例如 店铺、product"><label for="endpoint">选择接口</label><select id="endpoint" aria-describedby="endpoint-info"></select><p id="endpoint-info" class="small"></p>
+<label for="payload">请求参数 JSON</label><textarea id="payload" spellcheck="false">{}</textarea><p class="small">GET 参数会作为查询字符串发送，其余接口作为 JSON 请求体发送。具体字段请参照开发文档。</p>
+<div class="row"><span class="muted" id="request-state" role="status">等待发送请求</span><button id="send" type="button" disabled>发送请求</button></div>
+<div class="note">可先测试 <strong>GET /api.user/info</strong> 查看账号，再选择店铺、商品或任务接口。</div>
+<h2 style="margin-top:24px">返回结果</h2><pre id="result" class="output" aria-live="polite">登录后即可开始测试。</pre>
+</section>
+</div><footer>本地开发环境 · 当前提供后端接口测试，业务前端页面尚未接入。</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+let token='',routes=[],visible=[];
+let device=sessionStorage.getItem('ozon-console-device');
+if(!device){device='console-'+crypto.randomUUID();sessionStorage.setItem('ozon-console-device',device);}
+const headers=()=>({'Content-Type':'application/json','Client':'pc','X-Device-Id':device,...(token?{'Authorization':'Bearer '+token}:{})});
+function show(value){el('result').textContent=typeof value==='string'?value:JSON.stringify(value,null,2);}
+function render(){
+ const query=el('search').value.toLowerCase();
+ const previous=el('endpoint').value;
+ visible=routes.filter(r=>(r.method+' '+r.path+' '+r.title).toLowerCase().includes(query));
+ el('endpoint').replaceChildren();
+ for(const r of visible){const option=document.createElement('option');option.value=r.method+' '+r.path;option.textContent=option.value+' · '+(r.title||'扩展接口')+(r.implemented?'':' [尚未实现]');el('endpoint').append(option);}
+ if(visible.some(r=>r.method+' '+r.path===previous))el('endpoint').value=previous;
+ el('send').disabled=!visible.length;
+ describe();
+}
+function describe(){const r=visible.find(r=>r.method+' '+r.path===el('endpoint').value);el('endpoint-info').textContent=r?(r.implemented?'已实现':'尚未实现：调用将返回 501')+(r.async?' · 异步任务接口':''): '没有匹配的接口';el('payload').value='{}';}
+el('search').addEventListener('input',render);el('endpoint').addEventListener('change',describe);
+el('login-form').addEventListener('submit',async event=>{
+ event.preventDefault();el('login').disabled=true;el('login-status').textContent='正在登录…';
+ try{
+  const response=await fetch('/api.auth/login',{method:'POST',headers:headers(),body:JSON.stringify({account:el('account').value,password:el('password').value,device_id:device})});
+  const data=await response.json();
+  if(!response.ok||!data.data?.access_token)throw new Error(data.msg||'登录失败');
+  token=data.data.access_token;el('password').value='';el('login-status').textContent='已登录 · '+el('account').value;el('login-status').className='small ok';el('logout').hidden=false;
+  el('search').value='';render();el('endpoint').value='GET /api.user/info';describe();el('send').click();
+ }catch(error){el('login-status').textContent=error.message;el('login-status').className='small error';}
+ finally{el('login').disabled=false;}
+});
+el('logout').addEventListener('click',async()=>{
+ el('logout').disabled=true;
+ try{const response=await fetch('/api.user/logout',{method:'POST',headers:headers(),body:'{}'});if(!response.ok)throw new Error('服务端退出失败，请重试');token='';el('login-status').textContent='已退出登录';el('login-status').className='small';el('logout').hidden=true;show('已退出登录。');}
+ catch(error){el('login-status').textContent=error.message;}
+ finally{el('logout').disabled=false;}
+});
+el('send').addEventListener('click',async()=>{
+ const r=visible.find(r=>r.method+' '+r.path===el('endpoint').value);if(!r)return;
+ el('send').disabled=true;el('request-state').textContent='正在请求…';const started=performance.now();
+ try{
+  const params=JSON.parse(el('payload').value);if(!params||typeof params!=='object'||Array.isArray(params))throw new Error('参数必须是 JSON 对象');
+  const url=new URL(r.path,location.origin);const options={method:r.method,headers:headers()};
+  if(r.method==='GET'){for(const [key,value]of Object.entries(params))url.searchParams.set(key,typeof value==='object'?JSON.stringify(value):String(value));}
+  else {options.body=JSON.stringify(params);options.headers['Idempotency-Key']=crypto.randomUUID();}
+  const response=await fetch(url,options);const text=await response.text();try{show(JSON.parse(text));}catch{show(text);}
+  el('request-state').textContent='HTTP '+response.status+' · '+Math.round(performance.now()-started)+' ms';
+ }catch(error){show(error.message);el('request-state').textContent='请求失败';}
+ finally{el('send').disabled=!visible.length;}
+});
+async function init(){
+ try{const response=await fetch('/readyz');if(!response.ok)throw new Error();el('health').textContent='服务运行正常';el('health').classList.add('ok');}catch{el('health').textContent='服务尚未就绪';el('health').classList.add('error');}
+ try{const response=await fetch('/api-manifest');if(!response.ok)throw new Error('无法加载接口清单');routes=await response.json();render();el('endpoint').value='GET /api.user/info';describe();el('counts').textContent=routes.filter(r=>r.implemented).length+' / '+routes.length+' 个接口已实现。';}catch(error){show(error.message);el('counts').textContent='接口清单加载失败';}
+}
+init();
+</script>
+</body>
+</html>

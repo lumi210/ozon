@@ -1,5 +1,7 @@
 # Ozon ERP
 
+**许可证：[PolyForm Noncommercial 1.0.0](LICENSE) — 允许非商业使用，商业使用须另行获得授权。**
+
 面向 Ozon 卖家的 ERP 项目，包含卖家工作台、独立平台管理后台、Go API、异步任务服务和浏览器扩展。
 
 前端使用 Vue 3、TypeScript、Vite、Ant Design Vue 和 Pinia；后端使用 Go、Gin 和 GORM。本地开发支持 SQLite，容器部署使用 MySQL、Redis 和 RabbitMQ。
@@ -68,3 +70,14 @@ docker compose up -d --build
 `.env.example` 仅包含配置模板。真实密钥、数据库、上传文件和 `backend/data` 不纳入版本控制，需要单独备份。恢复业务数据时必须保留匹配的加密密钥。
 
 项目仍有外部平台联调及功能验收待完成，详见 [集成与验收说明](docs/backend/集成与验收说明.md) 和 [接口实现清单](docs/backend/接口实现清单.md)。GitHub 上传只发布源码；线上服务器发布按现有运维流程执行。
+
+## 许可证与商业使用
+
+本项目采用 [PolyForm Noncommercial License 1.0.0](LICENSE)，版权声明见 [NOTICE](NOTICE)。
+
+- 在协议允许的非商业用途下，可以使用、修改和分发本项目；个人学习、研究、实验和测试须符合协议规定的适用条件。
+- 本协议不授予商业使用权限。将本项目或其衍生版本用于商业 SaaS、收费服务或销售等商业用途，须事先获得著作权人的另行书面授权。商业授权可通过 [GitHub 账号 lumi210](https://github.com/lumi210) 联系。
+- 分发本项目或其修改版本时，须按照协议保留许可证原文或其官方链接，并向接收者提供 [NOTICE](NOTICE) 中以 `Required Notice:` 开头的版权声明。
+- 第三方依赖、字体及其他已注明独立许可证的内容，继续适用其各自的许可证。
+
+这是一项带有非商业限制的源码可用许可证，不属于 OSI 定义的开源许可证。以上中文说明仅供理解，具体权利、适用条件及责任限制以 [LICENSE](LICENSE) 的英文原文为准。
